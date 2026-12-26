@@ -1,6 +1,2 @@
-node_modules
-dist
-coverage
-playwright-report
-test-results
-package-lock.json
+apps/web/public/wasm/
+apps/web/public/models/
