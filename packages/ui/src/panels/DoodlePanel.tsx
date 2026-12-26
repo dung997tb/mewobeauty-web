@@ -9,11 +9,11 @@ import { Slider } from '../components/common/Slider';
 import { PanelHeader, Hint } from '../components/common/Section';
 
 const BRUSHES: { id: BrushKind; label: string }[] = [
-  { id: 'pen', label: 'Pen' },
-  { id: 'marker', label: 'Marker' },
+  { id: 'pen', label: 'Bút' },
+  { id: 'marker', label: 'Bút dạ' },
   { id: 'neon', label: 'Neon' },
-  { id: 'dashed', label: 'Dashed' },
-  { id: 'eraser', label: 'Eraser' },
+  { id: 'dashed', label: 'Nét đứt' },
+  { id: 'eraser', label: 'Tẩy' },
 ];
 
 /** Free-hand drawing with several brushes. Strokes live on one doodle layer. */
@@ -31,7 +31,7 @@ export function DoodlePanel() {
   return (
     <div data-testid="doodle-panel">
       <PanelHeader
-        title="Doodle"
+        title="Vẽ"
         right={
           <div className="flex gap-1">
             <Button
@@ -70,7 +70,7 @@ export function DoodlePanel() {
       </ChipRow>
       <ColorPicker value={i.brushColor} onChange={(c) => i.set({ brushColor: c })} />
       <Slider
-        label="Brush size"
+        label="Cỡ cọ"
         min={2}
         max={150}
         defaultValue={30}
@@ -78,7 +78,7 @@ export function DoodlePanel() {
         onChange={(v) => i.set({ brushSize: v / 1000 })}
       />
       <Slider
-        label="Opacity"
+        label="Độ đậm"
         min={5}
         max={100}
         defaultValue={100}

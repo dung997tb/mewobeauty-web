@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FILTER_CATEGORIES,
+  findFilter,
+  loadFavorites,
+  loadRecents,
+  pushRecentFilter,
+  toggleFavoriteFilter,
   Renderer,
   buildRecipeLut,
   defaultAdjustments,
@@ -43,6 +48,8 @@ export function FiltersPanel() {
       : FILTER_CATEGORIES[0]!,
   );
   const filters = useMemo(() => filtersInCategory(category), [category]);
+  const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
+  const [recents] = useState<string[]>(() => loadRecents());
 
   // A small square crop of the preview used as the thumbnail source.
   const thumbSource = useMemo(() => {
@@ -69,6 +76,7 @@ export function FiltersPanel() {
 
   const active = snapshot.filter;
   const setFilter = (filter: FilterDefinition | null): void => {
+    if (filter) pushRecentFilter(filter.id);
     commit({
       filter: filter
         ? { id: filter.id, intensity: active?.id === filter.id ? active.intensity : 100 }
@@ -79,11 +87,11 @@ export function FiltersPanel() {
   return (
     <div data-testid="filters-panel">
       <PanelHeader
-        title="Filters"
+        title="Bộ lọc"
         right={
           active && (
             <Button size="sm" variant="ghost" onClick={() => setFilter(null)}>
-              Remove
+              Bỏ bộ lọc
             </Button>
           )
         }
@@ -121,7 +129,7 @@ export function FiltersPanel() {
       {active && (
         <div className="mt-2">
           <Slider
-            label="Strength"
+            label="Cường độ"
             min={0}
             max={100}
             defaultValue={100}
@@ -131,10 +139,36 @@ export function FiltersPanel() {
           />
         </div>
       )}
-      <Hint>
-        Filters stack on top of your Adjust sliders. Tap the same filter again to keep it and tune
-        the strength.
-      </Hint>
+      {active && (
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            toggleFavoriteFilter(active.id);
+            setFavorites(loadFavorites());
+          }}
+        >
+          {favorites.includes(active.id) ? '★ Đã yêu thích' : '☆ Thêm vào yêu thích'}
+        </Button>
+      )}
+      {recents.length > 0 && (
+        <div className="mt-2">
+          <div className="text-[11px] uppercase tracking-wider text-muted font-semibold mb-1">
+            Dùng gần đây
+          </div>
+          <ChipRow>
+            {recents.slice(0, 8).map((id) => {
+              const f = findFilter(id);
+              return f ? (
+                <Chip key={id} active={active?.id === id} onClick={() => setFilter(f)}>
+                  {f.name}
+                </Chip>
+              ) : null;
+            })}
+          </ChipRow>
+        </div>
+      )}
+      <Hint>Bộ lọc chồng lên slider Chỉnh màu của bạn. Kéo Cường độ để đậm/nhạt theo ý.</Hint>
     </div>
   );
 }
@@ -187,7 +221,7 @@ function FilterThumb({
     >
       <canvas ref={ref} className="w-full aspect-square block bg-surface-2" />
       <div className={`text-[11px] px-1.5 py-1 truncate ${active ? 'text-accent' : 'text-muted'}`}>
-        {filter?.name ?? 'Original'}
+        {filter?.name ?? 'Gốc'}
       </div>
     </button>
   );

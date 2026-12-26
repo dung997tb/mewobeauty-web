@@ -4,8 +4,6 @@
     "packages/*/src",
     "apps/*/src",
     "apps/*/vite.config.ts",
-    "packages/*/vite.config.ts",
-    "server/*/src",
     "tests",
     "vitest.config.ts",
     "playwright.config.ts"

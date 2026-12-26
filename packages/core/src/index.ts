@@ -30,3 +30,7 @@ export * from './portrait/landmarks';
 export * from './portrait/masks';
 export * from './portrait/warp';
 export * from './image/zip';
+export * from './portrait/body';
+export * from './mewo/draft';
+export * from './mewo/presets';
+export * from './mewo/booth';

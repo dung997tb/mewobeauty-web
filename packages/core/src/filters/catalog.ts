@@ -161,7 +161,7 @@ const FILM: FilterDefinition[] = [
 ];
 
 const VINTAGE: FilterDefinition[] = [
-  f('Vintage', 'Faded 70s', {
+  f('Cổ điển', 'Faded 70s', {
     temperature: 16,
     saturation: -18,
     contrast: -12,
@@ -169,7 +169,7 @@ const VINTAGE: FilterDefinition[] = [
     vignette: 20,
     splitToning: tone(40, 24, 30, 10),
   }),
-  f('Vintage', 'Polaroid', {
+  f('Cổ điển', 'Polaroid', {
     temperature: 6,
     tint: 6,
     saturation: -10,
@@ -178,7 +178,7 @@ const VINTAGE: FilterDefinition[] = [
     highlights: -10,
     splitToning: tone(50, 14, 200, 10),
   }),
-  f('Vintage', 'Sepia Warm', {
+  f('Cổ điển', 'Sepia Warm', {
     saturation: -80,
     temperature: 30,
     tint: 8,
@@ -186,14 +186,14 @@ const VINTAGE: FilterDefinition[] = [
     fade: 10,
     splitToning: tone(38, 40, 30, 30),
   }),
-  f('Vintage', 'Sepia Cool', {
+  f('Cổ điển', 'Sepia Cool', {
     saturation: -85,
     temperature: -4,
     contrast: 4,
     fade: 12,
     splitToning: tone(45, 26, 210, 18),
   }),
-  f('Vintage', 'Old Postcard', {
+  f('Cổ điển', 'Old Postcard', {
     saturation: -30,
     contrast: -6,
     fade: 30,
@@ -202,7 +202,7 @@ const VINTAGE: FilterDefinition[] = [
     grain: 24,
     grainSize: 70,
   }),
-  f('Vintage', 'Dusty Slide', {
+  f('Cổ điển', 'Dusty Slide', {
     saturation: -12,
     contrast: 8,
     fade: 14,
@@ -211,14 +211,14 @@ const VINTAGE: FilterDefinition[] = [
     grainSize: 40,
     splitToning: tone(35, 16, 220, 14),
   }),
-  f('Vintage', 'Bleach Bypass', {
+  f('Cổ điển', 'Bleach Bypass', {
     saturation: -40,
     contrast: 30,
     clarity: 16,
     fade: 6,
     highlights: -10,
   }),
-  f('Vintage', 'Expired Film', {
+  f('Cổ điển', 'Expired Film', {
     temperature: -10,
     tint: 14,
     saturation: -14,
@@ -226,7 +226,7 @@ const VINTAGE: FilterDefinition[] = [
     grain: 28,
     splitToning: tone(300, 12, 120, 14),
   }),
-  f('Vintage', 'Daguerreotype', {
+  f('Cổ điển', 'Daguerreotype', {
     saturation: -100,
     contrast: 14,
     fade: 12,
@@ -235,7 +235,7 @@ const VINTAGE: FilterDefinition[] = [
     grain: 20,
     splitToning: tone(45, 14, 220, 10),
   }),
-  f('Vintage', 'Technicolor', {
+  f('Cổ điển', 'Technicolor', {
     saturation: 28,
     contrast: 14,
     hsl: {
@@ -244,7 +244,7 @@ const VINTAGE: FilterDefinition[] = [
       green: { saturation: -10 },
     },
   }),
-  f('Vintage', 'Kodachrome', {
+  f('Cổ điển', 'Kodachrome', {
     saturation: 14,
     contrast: 16,
     temperature: 4,
@@ -254,41 +254,41 @@ const VINTAGE: FilterDefinition[] = [
       yellow: { saturation: 8 },
     },
   }),
-  f('Vintage', 'Retro Matte', { fade: 34, contrast: -10, saturation: -6, temperature: 8 }),
+  f('Cổ điển', 'Retro Matte', { fade: 34, contrast: -10, saturation: -6, temperature: 8 }),
 ];
 
 const BLACK_WHITE: FilterDefinition[] = [
-  f('Black & White', 'Classic Mono', { saturation: -100, contrast: 10 }),
-  f('Black & White', 'High Contrast', {
+  f('Đen trắng', 'Classic Mono', { saturation: -100, contrast: 10 }),
+  f('Đen trắng', 'High Contrast', {
     saturation: -100,
     contrast: 34,
     clarity: 12,
     blacks: -12,
     whites: 12,
   }),
-  f('Black & White', 'Soft Mono', { saturation: -100, contrast: -12, fade: 16, highlights: -8 }),
-  f('Black & White', 'Tri-X 400', {
+  f('Đen trắng', 'Soft Mono', { saturation: -100, contrast: -12, fade: 16, highlights: -8 }),
+  f('Đen trắng', 'Tri-X 400', {
     saturation: -100,
     contrast: 22,
     grain: 30,
     grainSize: 55,
     blacks: -8,
   }),
-  f('Black & White', 'HP5 Plus', {
+  f('Đen trắng', 'HP5 Plus', {
     saturation: -100,
     contrast: 14,
     grain: 24,
     grainSize: 60,
     shadows: 8,
   }),
-  f('Black & White', 'Delta 3200', {
+  f('Đen trắng', 'Delta 3200', {
     saturation: -100,
     contrast: 18,
     grain: 46,
     grainSize: 75,
     fade: 6,
   }),
-  f('Black & White', 'Red Filter', {
+  f('Đen trắng', 'Red Filter', {
     saturation: -100,
     contrast: 16,
     hsl: {
@@ -298,12 +298,12 @@ const BLACK_WHITE: FilterDefinition[] = [
       aqua: { luminance: -30 },
     },
   }),
-  f('Black & White', 'Yellow Filter', {
+  f('Đen trắng', 'Yellow Filter', {
     saturation: -100,
     contrast: 10,
     hsl: { yellow: { luminance: 30 }, orange: { luminance: 16 }, blue: { luminance: -28 } },
   }),
-  f('Black & White', 'Green Filter', {
+  f('Đen trắng', 'Green Filter', {
     saturation: -100,
     contrast: 8,
     hsl: {
@@ -313,7 +313,7 @@ const BLACK_WHITE: FilterDefinition[] = [
       magenta: { luminance: -20 },
     },
   }),
-  f('Black & White', 'Blue Filter', {
+  f('Đen trắng', 'Blue Filter', {
     saturation: -100,
     contrast: 12,
     hsl: {
@@ -323,25 +323,25 @@ const BLACK_WHITE: FilterDefinition[] = [
       orange: { luminance: -20 },
     },
   }),
-  f('Black & White', 'Silver Gelatin', {
+  f('Đen trắng', 'Silver Gelatin', {
     saturation: -100,
     contrast: 12,
     whites: 8,
     splitToning: tone(210, 6, 210, 4),
     clarity: 6,
   }),
-  f('Black & White', 'Platinum', {
+  f('Đen trắng', 'Platinum', {
     saturation: -100,
     contrast: 4,
     fade: 10,
     splitToning: tone(40, 8, 40, 8),
   }),
-  f('Black & White', 'Selenium', {
+  f('Đen trắng', 'Selenium', {
     saturation: -100,
     contrast: 12,
     splitToning: tone(300, 10, 290, 14),
   }),
-  f('Black & White', 'Infrared', {
+  f('Đen trắng', 'Infrared', {
     saturation: -100,
     contrast: 20,
     hsl: {
@@ -352,7 +352,7 @@ const BLACK_WHITE: FilterDefinition[] = [
     },
     grain: 10,
   }),
-  f('Black & White', 'Noir', {
+  f('Đen trắng', 'Noir', {
     saturation: -100,
     contrast: 40,
     blacks: -24,
@@ -363,7 +363,7 @@ const BLACK_WHITE: FilterDefinition[] = [
 ];
 
 const JAPANESE: FilterDefinition[] = [
-  f('Japanese', 'Airy', {
+  f('Nhật Bản', 'Airy', {
     exposure: 12,
     contrast: -14,
     saturation: -10,
@@ -372,14 +372,14 @@ const JAPANESE: FilterDefinition[] = [
     temperature: -4,
     splitToning: tone(200, 6, 200, 4),
   }),
-  f('Japanese', 'Fresh Green', {
+  f('Nhật Bản', 'Fresh Green', {
     exposure: 6,
     contrast: -8,
     saturation: -4,
     hsl: { green: { hue: 14, saturation: 6, luminance: 10 }, yellow: { hue: 10 } },
     fade: 12,
   }),
-  f('Japanese', 'Sakura', {
+  f('Nhật Bản', 'Sakura', {
     exposure: 8,
     contrast: -10,
     tint: 10,
@@ -387,14 +387,14 @@ const JAPANESE: FilterDefinition[] = [
     hsl: { magenta: { luminance: 12 }, red: { saturation: -10, luminance: 10 } },
     fade: 14,
   }),
-  f('Japanese', 'Fujicolor Sky', {
+  f('Nhật Bản', 'Fujicolor Sky', {
     exposure: 4,
     contrast: -6,
     temperature: -10,
     hsl: { blue: { hue: -8, saturation: 10, luminance: 8 }, aqua: { saturation: 8 } },
     fade: 10,
   }),
-  f('Japanese', 'Milk Tea', {
+  f('Nhật Bản', 'Milk Tea', {
     exposure: 6,
     contrast: -12,
     saturation: -14,
@@ -402,8 +402,8 @@ const JAPANESE: FilterDefinition[] = [
     fade: 20,
     splitToning: tone(40, 14, 40, 8),
   }),
-  f('Japanese', 'Ceramic', { exposure: 10, contrast: -16, saturation: -20, whites: 10, fade: 16 }),
-  f('Japanese', 'Summer Haze', {
+  f('Nhật Bản', 'Ceramic', { exposure: 10, contrast: -16, saturation: -20, whites: 10, fade: 16 }),
+  f('Nhật Bản', 'Summer Haze', {
     exposure: 8,
     contrast: -18,
     dehaze: -20,
@@ -411,7 +411,7 @@ const JAPANESE: FilterDefinition[] = [
     temperature: 6,
     fade: 10,
   }),
-  f('Japanese', 'Quiet Street', {
+  f('Nhật Bản', 'Quiet Street', {
     exposure: 2,
     contrast: -6,
     saturation: -16,
@@ -419,7 +419,7 @@ const JAPANESE: FilterDefinition[] = [
     fade: 22,
     hsl: { green: { saturation: -20 } },
   }),
-  f('Japanese', 'Morning Light', {
+  f('Nhật Bản', 'Morning Light', {
     exposure: 10,
     contrast: -8,
     temperature: 8,
@@ -427,7 +427,7 @@ const JAPANESE: FilterDefinition[] = [
     fade: 12,
     splitToning: tone(45, 10, 210, 4),
   }),
-  f('Japanese', 'Lo-Fi Tokyo', {
+  f('Nhật Bản', 'Lo-Fi Tokyo', {
     contrast: 6,
     saturation: -8,
     temperature: -4,
@@ -439,7 +439,7 @@ const JAPANESE: FilterDefinition[] = [
 ];
 
 const KOREAN: FilterDefinition[] = [
-  f('Korean', 'Clean Bright', {
+  f('Hàn Quốc', 'Clean Bright', {
     exposure: 10,
     contrast: -4,
     saturation: -4,
@@ -447,7 +447,7 @@ const KOREAN: FilterDefinition[] = [
     highlights: -6,
     hsl: { orange: { saturation: -8, luminance: 8 } },
   }),
-  f('Korean', 'Cafe', {
+  f('Hàn Quốc', 'Cafe', {
     exposure: 4,
     contrast: -6,
     temperature: 8,
@@ -455,7 +455,7 @@ const KOREAN: FilterDefinition[] = [
     fade: 12,
     splitToning: tone(40, 10, 40, 4),
   }),
-  f('Korean', 'Peach', {
+  f('Hàn Quốc', 'Peach', {
     exposure: 6,
     tint: 6,
     temperature: 6,
@@ -463,7 +463,7 @@ const KOREAN: FilterDefinition[] = [
     hsl: { orange: { saturation: 6, luminance: 10 }, red: { saturation: -6 } },
     fade: 8,
   }),
-  f('Korean', 'Cream', {
+  f('Hàn Quốc', 'Cream', {
     exposure: 8,
     contrast: -10,
     saturation: -12,
@@ -471,7 +471,7 @@ const KOREAN: FilterDefinition[] = [
     fade: 18,
     whites: 6,
   }),
-  f('Korean', 'Cool Grey', {
+  f('Hàn Quốc', 'Cool Grey', {
     exposure: 4,
     contrast: -6,
     saturation: -18,
@@ -479,7 +479,7 @@ const KOREAN: FilterDefinition[] = [
     fade: 14,
     splitToning: tone(210, 8, 210, 8),
   }),
-  f('Korean', 'Selfie Glow', {
+  f('Hàn Quốc', 'Selfie Glow', {
     exposure: 8,
     contrast: -8,
     highlights: -10,
@@ -488,8 +488,8 @@ const KOREAN: FilterDefinition[] = [
     fade: 6,
     clarity: -10,
   }),
-  f('Korean', 'Cotton', { exposure: 12, contrast: -14, saturation: -8, fade: 22, tint: 4 }),
-  f('Korean', 'Seoul Night', {
+  f('Hàn Quốc', 'Cotton', { exposure: 12, contrast: -14, saturation: -8, fade: 22, tint: 4 }),
+  f('Hàn Quốc', 'Seoul Night', {
     exposure: -2,
     contrast: 8,
     saturation: 6,
@@ -497,14 +497,14 @@ const KOREAN: FilterDefinition[] = [
     splitToning: tone(300, 10, 220, 16),
     hsl: { magenta: { saturation: 12 } },
   }),
-  f('Korean', 'Blue Hour', {
+  f('Hàn Quốc', 'Blue Hour', {
     exposure: 2,
     contrast: -2,
     temperature: -18,
     saturation: -4,
     splitToning: tone(210, 12, 230, 14),
   }),
-  f('Korean', 'Muted Pink', {
+  f('Hàn Quốc', 'Muted Pink', {
     exposure: 6,
     contrast: -8,
     saturation: -14,
@@ -515,40 +515,40 @@ const KOREAN: FilterDefinition[] = [
 ];
 
 const CINEMATIC: FilterDefinition[] = [
-  f('Cinematic', 'Teal & Orange', {
+  f('Điện ảnh', 'Teal & Orange', {
     contrast: 12,
     saturation: 4,
     splitToning: tone(35, 30, 190, 34),
     hsl: { orange: { saturation: 16 }, aqua: { saturation: 14 }, green: { saturation: -20 } },
   }),
-  f('Cinematic', 'Blockbuster', {
+  f('Điện ảnh', 'Blockbuster', {
     contrast: 18,
     clarity: 10,
     saturation: 2,
     splitToning: tone(30, 24, 200, 40, -10),
     blacks: -8,
   }),
-  f('Cinematic', 'Noir Blue', {
+  f('Điện ảnh', 'Noir Blue', {
     contrast: 16,
     saturation: -30,
     temperature: -16,
     splitToning: tone(210, 16, 220, 30),
     blacks: -10,
   }),
-  f('Cinematic', 'Desert', {
+  f('Điện ảnh', 'Desert', {
     temperature: 18,
     saturation: 6,
     contrast: 10,
     hsl: { yellow: { saturation: 14 }, blue: { saturation: -20 } },
     splitToning: tone(40, 20, 30, 10),
   }),
-  f('Cinematic', 'Matrix', {
+  f('Điện ảnh', 'Matrix', {
     contrast: 12,
     saturation: -20,
     hsl: { green: { saturation: 30, luminance: 6 } },
     splitToning: tone(110, 20, 120, 24),
   }),
-  f('Cinematic', 'Wes', {
+  f('Điện ảnh', 'Wes', {
     saturation: 8,
     contrast: -4,
     temperature: 10,
@@ -556,14 +556,14 @@ const CINEMATIC: FilterDefinition[] = [
     fade: 8,
     hsl: { yellow: { saturation: 16 }, red: { saturation: 10 }, aqua: { saturation: 10 } },
   }),
-  f('Cinematic', 'Sci-Fi', {
+  f('Điện ảnh', 'Sci-Fi', {
     contrast: 14,
     saturation: -10,
     temperature: -12,
     splitToning: tone(180, 24, 260, 26),
     clarity: 8,
   }),
-  f('Cinematic', 'Horror', {
+  f('Điện ảnh', 'Horror', {
     contrast: 20,
     saturation: -34,
     temperature: -8,
@@ -572,28 +572,28 @@ const CINEMATIC: FilterDefinition[] = [
     vignetteFeather: 50,
     blacks: -14,
   }),
-  f('Cinematic', 'Golden Age', {
+  f('Điện ảnh', 'Golden Age', {
     temperature: 14,
     saturation: 6,
     contrast: 8,
     splitToning: tone(42, 28, 220, 10, 20),
     vignette: 18,
   }),
-  f('Cinematic', 'Thriller', {
+  f('Điện ảnh', 'Thriller', {
     contrast: 22,
     saturation: -16,
     splitToning: tone(50, 8, 200, 30, -20),
     blacks: -12,
     clarity: 10,
   }),
-  f('Cinematic', 'Anamorphic', {
+  f('Điện ảnh', 'Anamorphic', {
     contrast: 10,
     saturation: -6,
     splitToning: tone(40, 16, 215, 24),
     highlights: -8,
     fade: 4,
   }),
-  f('Cinematic', 'Dreamscape', {
+  f('Điện ảnh', 'Dreamscape', {
     contrast: -12,
     saturation: 4,
     clarity: -20,
@@ -604,7 +604,7 @@ const CINEMATIC: FilterDefinition[] = [
 ];
 
 const SUNSET: FilterDefinition[] = [
-  f('Sunset', 'Golden Hour', {
+  f('Hoàng hôn', 'Golden Hour', {
     temperature: 24,
     tint: 4,
     saturation: 10,
@@ -612,19 +612,19 @@ const SUNSET: FilterDefinition[] = [
     splitToning: tone(40, 30, 220, 8, 30),
     highlights: -6,
   }),
-  f('Sunset', 'Amber', {
+  f('Hoàng hôn', 'Amber', {
     temperature: 30,
     saturation: 14,
     contrast: 8,
     hsl: { orange: { saturation: 16 }, yellow: { saturation: 12 } },
   }),
-  f('Sunset', 'Magenta Sky', {
+  f('Hoàng hôn', 'Magenta Sky', {
     temperature: 10,
     tint: 22,
     saturation: 12,
     splitToning: tone(320, 26, 240, 14),
   }),
-  f('Sunset', 'Peach Sorbet', {
+  f('Hoàng hôn', 'Peach Sorbet', {
     temperature: 16,
     tint: 8,
     saturation: 4,
@@ -632,42 +632,42 @@ const SUNSET: FilterDefinition[] = [
     fade: 10,
     splitToning: tone(25, 22, 200, 6),
   }),
-  f('Sunset', 'Dusk', {
+  f('Hoàng hôn', 'Dusk', {
     temperature: -4,
     tint: 10,
     saturation: 2,
     contrast: 6,
     splitToning: tone(330, 18, 230, 26, -20),
   }),
-  f('Sunset', 'Ember', {
+  f('Hoàng hôn', 'Ember', {
     temperature: 26,
     saturation: 16,
     contrast: 14,
     blacks: -8,
     splitToning: tone(20, 34, 10, 16),
   }),
-  f('Sunset', 'Rose Gold', {
+  f('Hoàng hôn', 'Rose Gold', {
     temperature: 12,
     tint: 12,
     saturation: 6,
     contrast: -2,
     splitToning: tone(20, 24, 340, 12),
   }),
-  f('Sunset', 'Purple Haze', {
+  f('Hoàng hôn', 'Purple Haze', {
     temperature: -6,
     tint: 18,
     saturation: 6,
     dehaze: -10,
     splitToning: tone(300, 22, 260, 24),
   }),
-  f('Sunset', 'Beach Glow', {
+  f('Hoàng hôn', 'Beach Glow', {
     temperature: 14,
     saturation: 10,
     exposure: 4,
     contrast: 4,
     hsl: { aqua: { saturation: 14 }, orange: { saturation: 10 } },
   }),
-  f('Sunset', 'Late Summer', {
+  f('Hoàng hôn', 'Late Summer', {
     temperature: 18,
     saturation: 8,
     contrast: 6,
@@ -678,7 +678,7 @@ const SUNSET: FilterDefinition[] = [
 ];
 
 const PEARL: FilterDefinition[] = [
-  f('Pearl', 'Pearl White', {
+  f('Ngọc trai', 'Pearl White', {
     exposure: 10,
     contrast: -10,
     saturation: -12,
@@ -687,14 +687,14 @@ const PEARL: FilterDefinition[] = [
     fade: 14,
     splitToning: tone(200, 6, 320, 4),
   }),
-  f('Pearl', 'Opal', {
+  f('Ngọc trai', 'Opal', {
     exposure: 8,
     contrast: -8,
     saturation: -6,
     splitToning: tone(180, 12, 300, 12),
     fade: 12,
   }),
-  f('Pearl', 'Moonstone', {
+  f('Ngọc trai', 'Moonstone', {
     exposure: 6,
     contrast: -6,
     saturation: -14,
@@ -702,7 +702,7 @@ const PEARL: FilterDefinition[] = [
     splitToning: tone(210, 10, 260, 8),
     fade: 16,
   }),
-  f('Pearl', 'Shell', {
+  f('Ngọc trai', 'Shell', {
     exposure: 8,
     contrast: -10,
     tint: 8,
@@ -710,14 +710,14 @@ const PEARL: FilterDefinition[] = [
     splitToning: tone(20, 12, 330, 8),
     fade: 12,
   }),
-  f('Pearl', 'Iridescent', {
+  f('Ngọc trai', 'Iridescent', {
     exposure: 6,
     contrast: -4,
     saturation: 6,
     splitToning: tone(170, 18, 290, 18),
     fade: 8,
   }),
-  f('Pearl', 'Silk', {
+  f('Ngọc trai', 'Silk', {
     exposure: 10,
     contrast: -14,
     saturation: -10,
@@ -725,7 +725,7 @@ const PEARL: FilterDefinition[] = [
     fade: 18,
     whites: 8,
   }),
-  f('Pearl', 'Frost', {
+  f('Ngọc trai', 'Frost', {
     exposure: 8,
     contrast: -6,
     saturation: -20,
@@ -733,7 +733,7 @@ const PEARL: FilterDefinition[] = [
     fade: 14,
     whites: 10,
   }),
-  f('Pearl', 'Champagne', {
+  f('Ngọc trai', 'Champagne', {
     exposure: 8,
     contrast: -8,
     temperature: 10,
@@ -744,13 +744,13 @@ const PEARL: FilterDefinition[] = [
 ];
 
 const PORTRAIT: FilterDefinition[] = [
-  f('Portrait', 'Natural Skin', {
+  f('Chân dung', 'Natural Skin', {
     exposure: 4,
     contrast: -4,
     hsl: { orange: { saturation: -8, luminance: 8 }, red: { saturation: -6 } },
     clarity: -6,
   }),
-  f('Portrait', 'Soft Glow', {
+  f('Chân dung', 'Soft Glow', {
     exposure: 8,
     contrast: -10,
     highlights: -12,
@@ -758,28 +758,28 @@ const PORTRAIT: FilterDefinition[] = [
     saturation: -4,
     fade: 8,
   }),
-  f('Portrait', 'Warm Studio', {
+  f('Chân dung', 'Warm Studio', {
     temperature: 12,
     exposure: 4,
     contrast: 4,
     hsl: { orange: { luminance: 6 } },
     splitToning: tone(40, 12, 220, 6),
   }),
-  f('Portrait', 'Cool Studio', {
+  f('Chân dung', 'Cool Studio', {
     temperature: -10,
     exposure: 4,
     contrast: 6,
     saturation: -6,
     hsl: { orange: { saturation: 4 } },
   }),
-  f('Portrait', 'Editorial', {
+  f('Chân dung', 'Editorial', {
     contrast: 16,
     saturation: -14,
     clarity: 14,
     blacks: -10,
     splitToning: tone(40, 8, 210, 12),
   }),
-  f('Portrait', 'Beauty Bright', {
+  f('Chân dung', 'Beauty Bright', {
     exposure: 12,
     contrast: -6,
     highlights: -14,
@@ -787,20 +787,20 @@ const PORTRAIT: FilterDefinition[] = [
     hsl: { orange: { saturation: -12, luminance: 12 } },
     clarity: -10,
   }),
-  f('Portrait', 'Tan', {
+  f('Chân dung', 'Tan', {
     temperature: 10,
     saturation: 6,
     hsl: { orange: { saturation: 14, luminance: -6 }, yellow: { saturation: 8 } },
     contrast: 6,
   }),
-  f('Portrait', 'Porcelain', {
+  f('Chân dung', 'Porcelain', {
     exposure: 8,
     contrast: -8,
     saturation: -16,
     hsl: { orange: { saturation: -20, luminance: 16 }, red: { saturation: -12 } },
     fade: 8,
   }),
-  f('Portrait', 'Moody Portrait', {
+  f('Chân dung', 'Moody Portrait', {
     contrast: 12,
     saturation: -20,
     exposure: -4,
@@ -808,7 +808,7 @@ const PORTRAIT: FilterDefinition[] = [
     vignetteFeather: 60,
     splitToning: tone(35, 10, 215, 18),
   }),
-  f('Portrait', 'Film Portrait', {
+  f('Chân dung', 'Film Portrait', {
     temperature: 6,
     saturation: -6,
     contrast: 2,
@@ -820,7 +820,7 @@ const PORTRAIT: FilterDefinition[] = [
 ];
 
 const FOOD: FilterDefinition[] = [
-  f('Food', 'Delicious', {
+  f('Ẩm thực', 'Delicious', {
     exposure: 6,
     contrast: 10,
     saturation: 16,
@@ -829,14 +829,14 @@ const FOOD: FilterDefinition[] = [
     clarity: 8,
     hsl: { red: { saturation: 12 }, orange: { saturation: 10 } },
   }),
-  f('Food', 'Fresh', {
+  f('Ẩm thực', 'Fresh', {
     exposure: 8,
     contrast: 6,
     saturation: 12,
     temperature: -2,
     hsl: { green: { saturation: 16, luminance: 4 }, yellow: { saturation: 8 } },
   }),
-  f('Food', 'Bakery', {
+  f('Ẩm thực', 'Bakery', {
     temperature: 16,
     exposure: 4,
     contrast: 6,
@@ -844,20 +844,20 @@ const FOOD: FilterDefinition[] = [
     hsl: { orange: { saturation: 14 }, yellow: { saturation: 10 } },
     splitToning: tone(40, 14, 220, 4),
   }),
-  f('Food', 'Cafe Latte', {
+  f('Ẩm thực', 'Cafe Latte', {
     temperature: 12,
     contrast: -4,
     saturation: -4,
     fade: 10,
     splitToning: tone(38, 16, 40, 6),
   }),
-  f('Food', 'Juicy', {
+  f('Ẩm thực', 'Juicy', {
     saturation: 24,
     vibrance: 14,
     contrast: 12,
     hsl: { red: { saturation: 18, luminance: -4 }, orange: { saturation: 12 } },
   }),
-  f('Food', 'Dark Table', {
+  f('Ẩm thực', 'Dark Table', {
     exposure: -6,
     contrast: 18,
     saturation: 6,
@@ -866,14 +866,14 @@ const FOOD: FilterDefinition[] = [
     clarity: 10,
     temperature: 6,
   }),
-  f('Food', 'Bright Bowl', {
+  f('Ẩm thực', 'Bright Bowl', {
     exposure: 12,
     contrast: 4,
     whites: 10,
     saturation: 10,
     temperature: 2,
   }),
-  f('Food', 'Smoky BBQ', {
+  f('Ẩm thực', 'Smoky BBQ', {
     temperature: 14,
     contrast: 16,
     saturation: 8,
@@ -884,7 +884,7 @@ const FOOD: FilterDefinition[] = [
 ];
 
 const LANDSCAPE: FilterDefinition[] = [
-  f('Landscape', 'Vivid Nature', {
+  f('Phong cảnh', 'Vivid Nature', {
     saturation: 22,
     vibrance: 14,
     contrast: 12,
@@ -892,17 +892,17 @@ const LANDSCAPE: FilterDefinition[] = [
     dehaze: 14,
     hsl: { green: { saturation: 16 }, blue: { saturation: 14 } },
   }),
-  f('Landscape', 'Deep Blue Sky', {
+  f('Phong cảnh', 'Deep Blue Sky', {
     contrast: 8,
     hsl: { blue: { saturation: 30, luminance: -14 }, aqua: { saturation: 14 } },
     dehaze: 10,
   }),
-  f('Landscape', 'Forest', {
+  f('Phong cảnh', 'Forest', {
     hsl: { green: { hue: -6, saturation: 22, luminance: -6 }, yellow: { hue: 12 } },
     contrast: 10,
     clarity: 10,
   }),
-  f('Landscape', 'Alpine', {
+  f('Phong cảnh', 'Alpine', {
     temperature: -8,
     contrast: 12,
     clarity: 14,
@@ -910,12 +910,12 @@ const LANDSCAPE: FilterDefinition[] = [
     saturation: 6,
     whites: 6,
   }),
-  f('Landscape', 'Autumn Gold', {
+  f('Phong cảnh', 'Autumn Gold', {
     temperature: 20,
     saturation: 14,
     hsl: { orange: { saturation: 20 }, yellow: { hue: -10, saturation: 16 }, green: { hue: -20 } },
   }),
-  f('Landscape', 'Misty Morning', {
+  f('Phong cảnh', 'Misty Morning', {
     contrast: -14,
     dehaze: -18,
     saturation: -12,
@@ -923,20 +923,20 @@ const LANDSCAPE: FilterDefinition[] = [
     fade: 14,
     temperature: -4,
   }),
-  f('Landscape', 'Desert Heat', {
+  f('Phong cảnh', 'Desert Heat', {
     temperature: 22,
     saturation: 8,
     contrast: 12,
     hsl: { yellow: { saturation: 14 }, orange: { saturation: 12 } },
     dehaze: 8,
   }),
-  f('Landscape', 'Ocean', {
+  f('Phong cảnh', 'Ocean', {
     temperature: -10,
     hsl: { aqua: { saturation: 26, luminance: 6 }, blue: { saturation: 18 } },
     contrast: 8,
     clarity: 8,
   }),
-  f('Landscape', 'Storm', {
+  f('Phong cảnh', 'Storm', {
     contrast: 22,
     saturation: -18,
     clarity: 20,
@@ -944,7 +944,7 @@ const LANDSCAPE: FilterDefinition[] = [
     blacks: -12,
     temperature: -8,
   }),
-  f('Landscape', 'HDR Punch', {
+  f('Phong cảnh', 'HDR Punch', {
     contrast: 8,
     highlights: -40,
     shadows: 40,
@@ -955,7 +955,7 @@ const LANDSCAPE: FilterDefinition[] = [
 ];
 
 const STREET: FilterDefinition[] = [
-  f('Street', 'Urban Grit', {
+  f('Đường phố', 'Urban Grit', {
     contrast: 20,
     saturation: -22,
     clarity: 24,
@@ -963,29 +963,35 @@ const STREET: FilterDefinition[] = [
     grain: 16,
     blacks: -10,
   }),
-  f('Street', 'Concrete', { contrast: 12, saturation: -34, temperature: -6, clarity: 12, fade: 6 }),
-  f('Street', 'Neon Rain', {
+  f('Đường phố', 'Concrete', {
+    contrast: 12,
+    saturation: -34,
+    temperature: -6,
+    clarity: 12,
+    fade: 6,
+  }),
+  f('Đường phố', 'Neon Rain', {
     contrast: 12,
     saturation: 16,
     temperature: -12,
     splitToning: tone(300, 20, 200, 26),
     hsl: { magenta: { saturation: 16 }, aqua: { saturation: 14 } },
   }),
-  f('Street', 'Documentary', {
+  f('Đường phố', 'Documentary', {
     saturation: -16,
     contrast: 14,
     grain: 22,
     grainSize: 55,
     clarity: 10,
   }),
-  f('Street', 'Rush Hour', {
+  f('Đường phố', 'Rush Hour', {
     contrast: 16,
     saturation: 6,
     temperature: 8,
     clarity: 14,
     vignette: 20,
   }),
-  f('Street', 'Subway', {
+  f('Đường phố', 'Subway', {
     contrast: 10,
     saturation: -10,
     temperature: -10,
@@ -993,14 +999,14 @@ const STREET: FilterDefinition[] = [
     splitToning: tone(120, 10, 200, 14),
     grain: 12,
   }),
-  f('Street', 'Faded Wall', {
+  f('Đường phố', 'Faded Wall', {
     fade: 24,
     contrast: -6,
     saturation: -14,
     temperature: 10,
     grain: 10,
   }),
-  f('Street', 'Hard Light', {
+  f('Đường phố', 'Hard Light', {
     contrast: 26,
     highlights: 10,
     blacks: -18,
@@ -1103,7 +1109,7 @@ const PASTEL: FilterDefinition[] = [
     splitToning: tone(200, 20, 220, 14),
     fade: 16,
   }),
-  f('Pastel', 'Blush', {
+  f('Pastel', 'Má hồng', {
     exposure: 6,
     contrast: -10,
     saturation: -6,
@@ -1123,7 +1129,7 @@ const PASTEL: FilterDefinition[] = [
 ];
 
 const MOOD: FilterDefinition[] = [
-  f('Mood', 'Melancholy', {
+  f('Tâm trạng', 'Melancholy', {
     exposure: -4,
     contrast: -4,
     saturation: -26,
@@ -1131,7 +1137,7 @@ const MOOD: FilterDefinition[] = [
     fade: 16,
     splitToning: tone(210, 12, 220, 16),
   }),
-  f('Mood', 'Nostalgia', {
+  f('Tâm trạng', 'Nostalgia', {
     contrast: -6,
     saturation: -14,
     temperature: 14,
@@ -1139,7 +1145,7 @@ const MOOD: FilterDefinition[] = [
     grain: 14,
     splitToning: tone(40, 18, 30, 12),
   }),
-  f('Mood', 'Rainy Day', {
+  f('Tâm trạng', 'Rainy Day', {
     contrast: -8,
     saturation: -20,
     temperature: -12,
@@ -1147,7 +1153,7 @@ const MOOD: FilterDefinition[] = [
     fade: 12,
     splitToning: tone(200, 10, 210, 14),
   }),
-  f('Mood', 'Cozy', {
+  f('Tâm trạng', 'Cozy', {
     temperature: 18,
     contrast: -4,
     saturation: -4,
@@ -1156,7 +1162,7 @@ const MOOD: FilterDefinition[] = [
     splitToning: tone(38, 22, 30, 10),
     vignette: 16,
   }),
-  f('Mood', 'Dark Academia', {
+  f('Tâm trạng', 'Dark Academia', {
     exposure: -6,
     contrast: 14,
     saturation: -22,
@@ -1165,7 +1171,7 @@ const MOOD: FilterDefinition[] = [
     splitToning: tone(40, 16, 30, 20),
     vignette: 30,
   }),
-  f('Mood', 'Serene', {
+  f('Tâm trạng', 'Serene', {
     exposure: 6,
     contrast: -10,
     saturation: -10,
@@ -1173,7 +1179,7 @@ const MOOD: FilterDefinition[] = [
     fade: 14,
     clarity: -6,
   }),
-  f('Mood', 'Drama', {
+  f('Tâm trạng', 'Drama', {
     contrast: 26,
     saturation: -10,
     clarity: 20,
@@ -1181,7 +1187,7 @@ const MOOD: FilterDefinition[] = [
     vignette: 36,
     vignetteFeather: 55,
   }),
-  f('Mood', 'Dreamy', {
+  f('Tâm trạng', 'Dreamy', {
     exposure: 6,
     contrast: -14,
     clarity: -22,
@@ -1189,7 +1195,7 @@ const MOOD: FilterDefinition[] = [
     fade: 12,
     splitToning: tone(320, 12, 210, 10),
   }),
-  f('Mood', 'Bittersweet', {
+  f('Tâm trạng', 'Bittersweet', {
     contrast: 4,
     saturation: -12,
     temperature: 6,
@@ -1197,7 +1203,7 @@ const MOOD: FilterDefinition[] = [
     fade: 18,
     splitToning: tone(20, 16, 230, 12),
   }),
-  f('Mood', 'Lonely City', {
+  f('Tâm trạng', 'Lonely City', {
     exposure: -4,
     contrast: 10,
     saturation: -24,
@@ -1209,46 +1215,46 @@ const MOOD: FilterDefinition[] = [
 
 const CROSS_PROCESS: FilterDefinition[] = [
   f(
-    'Cross Process',
+    'Tráng chéo',
     'Xpro Classic',
     { contrast: 18, saturation: 12 },
     { kind: 'crossProcess', strength: 1 },
   ),
   f(
-    'Cross Process',
+    'Tráng chéo',
     'Xpro Soft',
     { contrast: 8, saturation: 6, fade: 8 },
     { kind: 'crossProcess', strength: 0.5 },
   ),
   f(
-    'Cross Process',
+    'Tráng chéo',
     'Xpro Intense',
     { contrast: 26, saturation: 20 },
     { kind: 'crossProcess', strength: 1.4 },
   ),
-  f('Cross Process', 'Green Shadows', {
+  f('Tráng chéo', 'Green Shadows', {
     contrast: 14,
     saturation: 8,
     splitToning: tone(50, 18, 130, 30),
   }),
-  f('Cross Process', 'Yellow Highlights', {
+  f('Tráng chéo', 'Yellow Highlights', {
     contrast: 12,
     saturation: 10,
     splitToning: tone(60, 34, 230, 20),
   }),
-  f('Cross Process', 'Cyan Shift', {
+  f('Tráng chéo', 'Cyan Shift', {
     contrast: 12,
     saturation: 8,
     splitToning: tone(180, 26, 260, 18),
     hsl: { aqua: { saturation: 16 } },
   }),
-  f('Cross Process', 'Red Shift', {
+  f('Tráng chéo', 'Red Shift', {
     contrast: 14,
     saturation: 12,
     splitToning: tone(10, 30, 200, 16),
     hsl: { red: { saturation: 18 } },
   }),
-  f('Cross Process', 'Slide Burn', {
+  f('Tráng chéo', 'Slide Burn', {
     contrast: 22,
     saturation: 16,
     blacks: -12,
@@ -1277,21 +1283,21 @@ const DUOTONE: FilterDefinition[] = DUOTONE_PAIRS.map(([name, shadow, highlight]
 );
 
 const SEASONS: FilterDefinition[] = [
-  f('Seasons', 'Spring Bloom', {
+  f('Bốn mùa', 'Spring Bloom', {
     exposure: 6,
     saturation: 8,
     contrast: -4,
     hsl: { green: { hue: 8, saturation: 12, luminance: 8 }, magenta: { saturation: 10 } },
     fade: 6,
   }),
-  f('Seasons', 'Summer Pop', {
+  f('Bốn mùa', 'Summer Pop', {
     saturation: 18,
     vibrance: 10,
     contrast: 10,
     temperature: 8,
     hsl: { aqua: { saturation: 14 }, yellow: { saturation: 10 } },
   }),
-  f('Seasons', 'Autumn Leaves', {
+  f('Bốn mùa', 'Autumn Leaves', {
     temperature: 18,
     saturation: 12,
     hsl: {
@@ -1301,7 +1307,7 @@ const SEASONS: FilterDefinition[] = [
     },
     contrast: 8,
   }),
-  f('Seasons', 'Winter Frost', {
+  f('Bốn mùa', 'Winter Frost', {
     temperature: -16,
     saturation: -14,
     contrast: 8,
@@ -1309,7 +1315,7 @@ const SEASONS: FilterDefinition[] = [
     fade: 8,
     splitToning: tone(200, 10, 220, 12),
   }),
-  f('Seasons', 'Monsoon', {
+  f('Bốn mùa', 'Monsoon', {
     temperature: -6,
     saturation: -10,
     contrast: -6,
@@ -1317,14 +1323,14 @@ const SEASONS: FilterDefinition[] = [
     hsl: { green: { saturation: 14 } },
     fade: 10,
   }),
-  f('Seasons', 'Harvest', {
+  f('Bốn mùa', 'Harvest', {
     temperature: 14,
     saturation: 10,
     contrast: 10,
     hsl: { yellow: { saturation: 16 }, orange: { saturation: 14 } },
     splitToning: tone(40, 18, 30, 8),
   }),
-  f('Seasons', 'First Snow', {
+  f('Bốn mùa', 'First Snow', {
     exposure: 8,
     temperature: -10,
     saturation: -20,
@@ -1332,7 +1338,7 @@ const SEASONS: FilterDefinition[] = [
     whites: 14,
     fade: 10,
   }),
-  f('Seasons', 'Cherry Season', {
+  f('Bốn mùa', 'Cherry Season', {
     exposure: 4,
     tint: 10,
     saturation: 4,
@@ -1342,28 +1348,28 @@ const SEASONS: FilterDefinition[] = [
 ];
 
 const TRAVEL: FilterDefinition[] = [
-  f('Travel', 'Santorini', {
+  f('Du lịch', 'Santorini', {
     temperature: -6,
     saturation: 12,
     contrast: 8,
     whites: 10,
     hsl: { blue: { saturation: 22 }, aqua: { saturation: 14 } },
   }),
-  f('Travel', 'Marrakech', {
+  f('Du lịch', 'Marrakech', {
     temperature: 20,
     saturation: 12,
     contrast: 10,
     hsl: { orange: { saturation: 18 }, red: { saturation: 12 } },
     splitToning: tone(35, 18, 20, 10),
   }),
-  f('Travel', 'Kyoto', {
+  f('Du lịch', 'Kyoto', {
     temperature: 4,
     saturation: -6,
     contrast: -2,
     hsl: { green: { saturation: 8, luminance: -4 }, red: { saturation: 14 } },
     fade: 10,
   }),
-  f('Travel', 'Iceland', {
+  f('Du lịch', 'Iceland', {
     temperature: -14,
     saturation: -8,
     contrast: 14,
@@ -1371,13 +1377,13 @@ const TRAVEL: FilterDefinition[] = [
     dehaze: 12,
     splitToning: tone(200, 8, 210, 14),
   }),
-  f('Travel', 'Bali', {
+  f('Du lịch', 'Bali', {
     temperature: 10,
     saturation: 16,
     contrast: 6,
     hsl: { green: { saturation: 16 }, aqua: { saturation: 18 } },
   }),
-  f('Travel', 'Havana', {
+  f('Du lịch', 'Havana', {
     temperature: 14,
     saturation: 18,
     contrast: 10,
@@ -1385,27 +1391,27 @@ const TRAVEL: FilterDefinition[] = [
     hsl: { yellow: { saturation: 14 }, aqua: { saturation: 12 } },
     grain: 10,
   }),
-  f('Travel', 'Paris', {
+  f('Du lịch', 'Paris', {
     temperature: 2,
     saturation: -10,
     contrast: 4,
     fade: 12,
     splitToning: tone(40, 10, 220, 8),
   }),
-  f('Travel', 'New York', {
+  f('Du lịch', 'New York', {
     contrast: 16,
     saturation: -12,
     clarity: 12,
     temperature: -6,
     blacks: -8,
   }),
-  f('Travel', 'Sahara', {
+  f('Du lịch', 'Sahara', {
     temperature: 26,
     saturation: 6,
     contrast: 12,
     hsl: { yellow: { saturation: 12 }, orange: { saturation: 14 } },
   }),
-  f('Travel', 'Maldives', {
+  f('Du lịch', 'Maldives', {
     temperature: -4,
     saturation: 14,
     exposure: 4,
@@ -1414,7 +1420,7 @@ const TRAVEL: FilterDefinition[] = [
 ];
 
 const RETRO_DIGITAL: FilterDefinition[] = [
-  f('Retro Digital', 'CCD 2004', {
+  f('Máy ảnh cũ', 'CCD 2004', {
     contrast: 12,
     saturation: 14,
     temperature: -4,
@@ -1423,7 +1429,7 @@ const RETRO_DIGITAL: FilterDefinition[] = [
     hsl: { blue: { saturation: 12 } },
     whites: 8,
   }),
-  f('Retro Digital', 'Flash Photo', {
+  f('Máy ảnh cũ', 'Flash Photo', {
     contrast: 16,
     exposure: 6,
     whites: 14,
@@ -1431,7 +1437,7 @@ const RETRO_DIGITAL: FilterDefinition[] = [
     sharpen: 24,
     vignette: -10,
   }),
-  f('Retro Digital', 'Camcorder', {
+  f('Máy ảnh cũ', 'Camcorder', {
     contrast: 8,
     saturation: 10,
     temperature: 6,
@@ -1440,7 +1446,7 @@ const RETRO_DIGITAL: FilterDefinition[] = [
     grain: 12,
     grainSize: 30,
   }),
-  f('Retro Digital', 'Y2K', {
+  f('Máy ảnh cũ', 'Y2K', {
     contrast: 10,
     saturation: 18,
     tint: 8,
@@ -1448,7 +1454,7 @@ const RETRO_DIGITAL: FilterDefinition[] = [
     sharpen: 20,
     splitToning: tone(200, 12, 300, 10),
   }),
-  f('Retro Digital', 'Early Phone', {
+  f('Máy ảnh cũ', 'Early Phone', {
     contrast: 6,
     saturation: 6,
     sharpen: 40,
@@ -1456,21 +1462,21 @@ const RETRO_DIGITAL: FilterDefinition[] = [
     grainSize: 25,
     fade: 6,
   }),
-  f('Retro Digital', 'Cold CCD', {
+  f('Máy ảnh cũ', 'Cold CCD', {
     contrast: 12,
     saturation: 8,
     temperature: -14,
     sharpen: 24,
     hsl: { blue: { saturation: 14 } },
   }),
-  f('Retro Digital', 'Warm CCD', {
+  f('Máy ảnh cũ', 'Warm CCD', {
     contrast: 12,
     saturation: 10,
     temperature: 12,
     sharpen: 24,
     hsl: { orange: { saturation: 8 } },
   }),
-  f('Retro Digital', 'Point & Shoot', {
+  f('Máy ảnh cũ', 'Point & Shoot', {
     contrast: 14,
     saturation: 12,
     sharpen: 28,
@@ -1480,18 +1486,18 @@ const RETRO_DIGITAL: FilterDefinition[] = [
 ];
 
 const MINIMAL: FilterDefinition[] = [
-  f('Minimal', 'Auto Pop', { contrast: 8, vibrance: 12, clarity: 6, exposure: 2 }),
-  f('Minimal', 'Brighten', { exposure: 12, highlights: -8, shadows: 8 }),
-  f('Minimal', 'Darken', { exposure: -10, blacks: -6 }),
-  f('Minimal', 'Warm', { temperature: 16, tint: 2 }),
-  f('Minimal', 'Cool', { temperature: -16, tint: -2 }),
-  f('Minimal', 'Punch', { contrast: 18, clarity: 12, saturation: 8 }),
-  f('Minimal', 'Soften', { clarity: -16, contrast: -6 }),
-  f('Minimal', 'Matte', { fade: 20, contrast: -4 }),
-  f('Minimal', 'Crisp', { sharpen: 40, clarity: 8 }),
-  f('Minimal', 'Mono Lite', { saturation: -60 }),
-  f('Minimal', 'Vivid', { saturation: 24, vibrance: 12 }),
-  f('Minimal', 'Muted', { saturation: -30, fade: 6 }),
+  f('Tối giản', 'Auto Pop', { contrast: 8, vibrance: 12, clarity: 6, exposure: 2 }),
+  f('Tối giản', 'Brighten', { exposure: 12, highlights: -8, shadows: 8 }),
+  f('Tối giản', 'Darken', { exposure: -10, blacks: -6 }),
+  f('Tối giản', 'Warm', { temperature: 16, tint: 2 }),
+  f('Tối giản', 'Cool', { temperature: -16, tint: -2 }),
+  f('Tối giản', 'Punch', { contrast: 18, clarity: 12, saturation: 8 }),
+  f('Tối giản', 'Soften', { clarity: -16, contrast: -6 }),
+  f('Tối giản', 'Matte', { fade: 20, contrast: -4 }),
+  f('Tối giản', 'Crisp', { sharpen: 40, clarity: 8 }),
+  f('Tối giản', 'Mono Lite', { saturation: -60 }),
+  f('Tối giản', 'Vivid', { saturation: 24, vibrance: 12 }),
+  f('Tối giản', 'Muted', { saturation: -30, fade: 6 }),
 ];
 
 /** The full built-in filter catalogue, grouped in UI order. */

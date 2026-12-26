@@ -105,16 +105,16 @@ export const RESHAPE_DEFINITIONS: readonly {
   label: string;
   description: string;
 }[] = [
-  { key: 'faceSlim', label: 'Face slim', description: 'Narrows the cheeks and lower face.' },
-  { key: 'jaw', label: 'Jaw', description: 'Sharpens or softens the jawline.' },
-  { key: 'chin', label: 'Chin', description: 'Lengthens or shortens the chin.' },
-  { key: 'headSize', label: 'Small head', description: 'Shrinks the whole head slightly.' },
-  { key: 'forehead', label: 'Forehead', description: 'Raises or lowers the hairline.' },
-  { key: 'noseWidth', label: 'Nose width', description: 'Slims or widens the nose.' },
-  { key: 'eyeSize', label: 'Eye size', description: 'Enlarges or shrinks both eyes.' },
-  { key: 'eyeDistance', label: 'Eye distance', description: 'Moves the eyes apart or closer.' },
-  { key: 'eyeLift', label: 'Eye lift', description: 'Lifts the outer corners of the eyes.' },
-  { key: 'mouthSize', label: 'Mouth size', description: 'Enlarges or shrinks the mouth.' },
+  { key: 'faceSlim', label: 'Thon mặt', description: 'Narrows the cheeks and lower face.' },
+  { key: 'jaw', label: 'Hàm', description: 'Sharpens or softens the jawline.' },
+  { key: 'chin', label: 'Cằm', description: 'Lengthens or shortens the chin.' },
+  { key: 'headSize', label: 'Đầu nhỏ', description: 'Shrinks the whole head slightly.' },
+  { key: 'forehead', label: 'Trán', description: 'Raises or lowers the hairline.' },
+  { key: 'noseWidth', label: 'Sống mũi', description: 'Slims or widens the nose.' },
+  { key: 'eyeSize', label: 'Kích thước mắt', description: 'Enlarges or shrinks both eyes.' },
+  { key: 'eyeDistance', label: 'Khoảng cách mắt', description: 'Moves the eyes apart or closer.' },
+  { key: 'eyeLift', label: 'Nâng đuôi mắt', description: 'Lifts the outer corners of the eyes.' },
+  { key: 'mouthSize', label: 'Kích thước miệng', description: 'Enlarges or shrinks the mouth.' },
 ];
 
 /** Metadata for the skin sliders. */
@@ -125,12 +125,12 @@ export const SKIN_DEFINITIONS: readonly {
 }[] = [
   {
     key: 'smooth',
-    label: 'Smooth skin',
+    label: 'Mịn da',
     description: 'Softens pores and fine lines while keeping edges.',
   },
-  { key: 'whiten', label: 'Brighten skin', description: 'Lifts and evens the skin tone.' },
-  { key: 'teeth', label: 'Whiten teeth', description: 'Removes yellow cast from teeth.' },
-  { key: 'eyes', label: 'Brighten eyes', description: 'Adds sparkle and contrast to the eyes.' },
+  { key: 'whiten', label: 'Sáng da', description: 'Lifts and evens the skin tone.' },
+  { key: 'teeth', label: 'Trắng răng', description: 'Removes yellow cast from teeth.' },
+  { key: 'eyes', label: 'Sáng mắt', description: 'Adds sparkle and contrast to the eyes.' },
 ];
 
 /** Metadata for makeup items. */
@@ -141,7 +141,7 @@ export const MAKEUP_DEFINITIONS: readonly {
 }[] = [
   {
     key: 'lipstick',
-    label: 'Lipstick',
+    label: 'Son môi',
     swatches: [
       '#c2185b',
       '#e53935',
@@ -155,23 +155,23 @@ export const MAKEUP_DEFINITIONS: readonly {
   },
   {
     key: 'blush',
-    label: 'Blush',
+    label: 'Má hồng',
     swatches: ['#f48fb1', '#ff8a80', '#ffab91', '#ce93d8', '#f8bbd0', '#ffcc80'],
   },
   {
     key: 'eyebrows',
-    label: 'Eyebrows',
+    label: 'Lông mày',
     swatches: ['#3e2723', '#212121', '#5d4037', '#795548', '#8d6e63', '#4e342e'],
   },
   {
     key: 'eyeshadow',
-    label: 'Eyeshadow',
+    label: 'Phấn mắt',
     swatches: ['#6d4c41', '#7b1fa2', '#0277bd', '#ef6c00', '#5d4037', '#c62828', '#455a64'],
   },
   {
     key: 'contacts',
-    label: 'Contact lenses',
+    label: 'Kính áp tròng màu',
     swatches: ['#5d8aa8', '#6b8e23', '#8b5a2b', '#708090', '#4b0082', '#2e8b57'],
   },
-  { key: 'eyeliner', label: 'Eyeliner', swatches: ['#1a1a1a', '#3e2723', '#1a237e', '#004d40'] },
+  { key: 'eyeliner', label: 'Kẻ mắt', swatches: ['#1a1a1a', '#3e2723', '#1a237e', '#004d40'] },
 ];

@@ -16,7 +16,10 @@ const panels: Record<ToolId, React.LazyExoticComponent<() => ReactNode>> = {
     import('../../panels/EffectsPanel').then((m) => ({ default: m.EffectsPanel })),
   ),
   beauty: lazy(() => import('../../panels/BeautyPanel').then((m) => ({ default: m.BeautyPanel }))),
-  ai: lazy(() => import('../../panels/AiPanel').then((m) => ({ default: m.AiPanel }))),
+  presets: lazy(() =>
+    import('../../panels/PresetsPanel').then((m) => ({ default: m.PresetsPanel })),
+  ),
+  body: lazy(() => import('../../panels/BodyPanel').then((m) => ({ default: m.BodyPanel }))),
   text: lazy(() => import('../../panels/TextPanel').then((m) => ({ default: m.TextPanel }))),
   stickers: lazy(() =>
     import('../../panels/StickersPanel').then((m) => ({ default: m.StickersPanel })),
@@ -49,7 +52,7 @@ export function PanelHost() {
       {!desktop && (
         <div className="absolute top-1 right-1 z-10">
           <IconButton
-            label="Close panel"
+            label="Đóng panel"
             icon={<X size={16} />}
             size="sm"
             onClick={() => setTool(null)}
@@ -58,7 +61,7 @@ export function PanelHost() {
       )}
       <div className="flex-1 min-h-0 overflow-y-auto px-3 pb-3 pt-1">
         <ErrorBoundary>
-          <Suspense fallback={<div className="text-xs text-muted p-3">Loading…</div>}>
+          <Suspense fallback={<div className="text-xs text-muted p-3">Đang tải…</div>}>
             <Panel />
           </Suspense>
         </ErrorBoundary>

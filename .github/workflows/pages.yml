@@ -1,7 +1,7 @@
-name: Deploy demo to GitHub Pages
+name: Deploy MewoBeauty to GitHub Pages
 
-# Optional: publishes the web app (app + embed page + SDK demo) to GitHub Pages on every push to main.
-# Enable it in the repository settings: Settings → Pages → Source: "GitHub Actions".
+# Publishes the static web app (apps/web/dist) to GitHub Pages on every push to main.
+# Enable once in the repository settings: Settings → Pages → Source: "GitHub Actions".
 on:
   push:
     branches: [main]

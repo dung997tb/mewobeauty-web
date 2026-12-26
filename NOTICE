@@ -1,0 +1,25 @@
+MewoBeauty
+Copyright 2026 Đào Mạnh Dũng and MewoBeauty contributors
+
+MewoBeauty is a fork of photoditor-buddy
+(https://github.com/alwaysnelson/photoditor-buddy, commit f14e67d),
+which is licensed under the MIT License:
+
+  Copyright (c) 2026 photoditor-buddy contributors
+
+The full MIT license text is in the LICENSE file. New contributions
+made for MewoBeauty (Vietnamese localisation, removal of cloud AI,
+self-hosted on-device models, documentation and CI) are licensed
+under the Apache License, Version 2.0; the full text is in the
+LICENSE-APACHE file.
+
+This product includes software developed by third parties, including:
+
+  - React and React DOM (MIT)
+  - MediaPipe Tasks Vision and MediaPipe models — Face Landmarker,
+    Pose Landmarker, Image Segmenter (Apache-2.0)
+  - Lucide icons (ISC)
+  - Zustand (MIT)
+  - Vite and Tailwind CSS, build-time only (MIT)
+
+See docs/licenses.md for the complete third-party license table.

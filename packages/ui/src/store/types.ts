@@ -1,22 +1,24 @@
 import type {
   Adjustments,
+  BodySettings,
   EffectSettings,
   FaceLandmarks,
   Lut3D,
   OverlayLayer,
+  PersonMask,
   PortraitSettings,
+  PoseLandmarks,
 } from '@photoditor-buddy/core';
-import type { AiSettings } from '@photoditor-buddy/ai';
-import type { EmbedConfig } from '@photoditor-buddy/sdk';
 
-/** Tools shown in the tool rail / dock. */
+/** Công cụ trên thanh công cụ. */
 export type ToolId =
+  | 'presets'
   | 'adjust'
   | 'filters'
   | 'crop'
   | 'effects'
   | 'beauty'
-  | 'ai'
+  | 'body'
   | 'text'
   | 'stickers'
   | 'frames'
@@ -25,10 +27,10 @@ export type ToolId =
   | 'watermark'
   | 'layers';
 
-/** Top-level screens. */
+/** Màn hình cấp cao nhất. */
 export type Screen = 'home' | 'editor' | 'collage' | 'batch';
 
-/** The image being edited: full resolution for export plus a capped preview for the screen. */
+/** Ảnh đang chỉnh: bản đầy đủ để xuất + bản preview giới hạn 1600px. */
 export interface SourceImage {
   full: HTMLCanvasElement;
   preview: HTMLCanvasElement;
@@ -36,13 +38,13 @@ export interface SourceImage {
   mimeType: string;
 }
 
-/** Active filter reference and its strength (0..100). */
+/** Filter đang dùng + cường độ 0..100. */
 export interface ActiveFilter {
   id: string;
   intensity: number;
 }
 
-/** One undoable editor state. Treated as immutable: create a new object for every change. */
+/** Một trạng thái chỉnh sửa có undo. Bất biến: mỗi thay đổi tạo object mới. */
 export interface EditSnapshot {
   source: SourceImage;
   adjustments: Adjustments;
@@ -50,7 +52,7 @@ export interface EditSnapshot {
   effect: EffectSettings | null;
   overlays: OverlayLayer[];
   portrait: PortraitSettings;
-  /** A user-imported .cube LUT (applied when `adjustments.lut.id === 'user'`). */
+  body: BodySettings;
   userLut: Lut3D | null;
 }
 
@@ -63,13 +65,12 @@ export interface Toast {
 export interface BusyState {
   message: string;
   progress?: number;
-  /** Cancels the running operation when provided. */
   cancel?: () => void;
 }
 
-export type FacesStatus = 'idle' | 'loading' | 'ready' | 'none' | 'error';
+export type DetectStatus = 'idle' | 'loading' | 'ready' | 'none' | 'error';
 
-/** Everything the editor needs; see `editorStore.ts` for the actions. */
+/** Toàn bộ dữ liệu editor; actions ở editorStore.ts. */
 export interface EditorData {
   screen: Screen;
   activeTool: ToolId | null;
@@ -78,20 +79,17 @@ export interface EditorData {
   canRedo: boolean;
   selectedLayerId: string | null;
   faces: FaceLandmarks[] | null;
-  facesStatus: FacesStatus;
+  facesStatus: DetectStatus;
+  pose: PoseLandmarks | null;
+  poseStatus: DetectStatus;
+  personMask: PersonMask | null;
   compare: boolean;
   busy: BusyState | null;
   toasts: Toast[];
-  aiSettings: AiSettings;
-  embed: EmbedConfig | null;
   settingsOpen: boolean;
-  exportHandler:
-    | ((result: {
-        blob: Blob;
-        fileName: string;
-        width: number;
-        height: number;
-      }) => Promise<boolean> | boolean)
-    | null;
+  /** Bước dẫn từng bước hiện tại (null = tự chỉnh). */
+  guidedStep: number | null;
+  /** Đang hiện cổng chọn dẫn từng bước / tự chỉnh. */
+  guidedGate: boolean;
   lookTemplate: Pick<EditSnapshot, 'adjustments' | 'filter' | 'effect'> | null;
 }

@@ -25,7 +25,7 @@ export function TextPanel() {
   return (
     <div data-testid="text-panel">
       <PanelHeader
-        title="Text"
+        title="Chữ"
         right={
           <Button
             size="sm"
@@ -60,7 +60,7 @@ export function TextPanel() {
             value={layer.text}
             onChange={(e) => patch({ text: e.target.value }, true)}
             onBlur={(e) => patch({ text: e.target.value })}
-            aria-label="Text content"
+            aria-label="Nội dung chữ"
             data-testid="text-content"
           />
           <Section title="Font">
@@ -78,51 +78,47 @@ export function TextPanel() {
             </ChipRow>
             <div className="flex gap-1 mt-1">
               <IconButton
-                label="Bold"
+                label="Đậm"
                 icon={<Bold size={16} />}
                 active={layer.bold}
                 onClick={() => patch({ bold: !layer.bold })}
               />
               <IconButton
-                label="Italic"
+                label="Nghiêng"
                 icon={<Italic size={16} />}
                 active={layer.italic}
                 onClick={() => patch({ italic: !layer.italic })}
               />
               <span className="w-2" />
               <IconButton
-                label="Align left"
+                label="Căn trái"
                 icon={<AlignLeft size={16} />}
                 active={layer.align === 'left'}
                 onClick={() => patch({ align: 'left' })}
               />
               <IconButton
-                label="Align centre"
+                label="Căn giữa"
                 icon={<AlignCenter size={16} />}
                 active={layer.align === 'center'}
                 onClick={() => patch({ align: 'center' })}
               />
               <IconButton
-                label="Align right"
+                label="Căn phải"
                 icon={<AlignRight size={16} />}
                 active={layer.align === 'right'}
                 onClick={() => patch({ align: 'right' })}
               />
             </div>
           </Section>
+          <ColorPicker label="Màu chữ" value={layer.color} onChange={(c) => patch({ color: c })} />
           <ColorPicker
-            label="Text colour"
-            value={layer.color}
-            onChange={(c) => patch({ color: c })}
-          />
-          <ColorPicker
-            label="Background"
+            label="Nền"
             value={layer.background ?? ''}
             allowNone
             onChange={(c) => patch({ background: c || null })}
           />
           <ColorPicker
-            label="Outline"
+            label="Viền chữ"
             value={layer.strokeColor ?? ''}
             allowNone
             onChange={(c) =>
@@ -134,7 +130,7 @@ export function TextPanel() {
           />
           {layer.strokeColor && (
             <Slider
-              label="Outline width"
+              label="Độ dày viền"
               min={1}
               max={30}
               defaultValue={8}
@@ -144,7 +140,7 @@ export function TextPanel() {
             />
           )}
           <Slider
-            label="Letter spacing"
+            label="Giãn chữ"
             min={-10}
             max={50}
             value={Math.round(layer.letterSpacing * 100)}
@@ -152,7 +148,7 @@ export function TextPanel() {
             onCommit={(v) => patch({ letterSpacing: v / 100 })}
           />
           <Slider
-            label="Line height"
+            label="Giãn dòng"
             min={80}
             max={200}
             defaultValue={120}
@@ -162,7 +158,7 @@ export function TextPanel() {
             onCommit={(v) => patch({ lineHeight: v / 100 })}
           />
           <Slider
-            label="Curve"
+            label="Cong chữ"
             min={-100}
             max={100}
             value={layer.curve}

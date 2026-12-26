@@ -7,23 +7,23 @@ test.describe('beauty', () => {
   }) => {
     await openSample(page);
     await page.getByTestId('tool-beauty').click();
-    await expect(page.getByText(/face found/)).toBeVisible({ timeout: 90000 });
+    await expect(page.getByText(/Đã thấy .* khuôn mặt/)).toBeVisible({ timeout: 90000 });
     const before = await previewStats(page);
-    await setSlider(page, 'Smooth skin', 90);
-    await setSlider(page, 'Brighten skin', 60);
+    await setSlider(page, 'Mịn da', 90);
+    await setSlider(page, 'Sáng da', 60);
     // Rendering is coalesced to animation frames and masks take a moment to build, so poll.
     const checksum = async (): Promise<number> => (await previewStats(page)).checksum;
     await expect.poll(checksum, { timeout: 10000 }).not.toBe(before.checksum);
     const smoothed = await previewStats(page);
-    await page.getByRole('tab', { name: 'Makeup' }).click();
-    await page.getByRole('button', { name: 'Colour #e53935' }).click();
+    await page.getByRole('tab', { name: 'Trang điểm' }).click();
+    await page.getByRole('button', { name: 'Màu #e53935' }).click();
     await expect.poll(checksum, { timeout: 10000 }).not.toBe(smoothed.checksum);
     const withLipstick = await previewStats(page);
     expect(
       await storeState<number>(page, 'snapshot.portrait.makeup.lipstick.opacity'),
     ).toBeGreaterThan(0);
-    await page.getByRole('tab', { name: 'Reshape' }).click();
-    await setSlider(page, 'Eye size', 60);
+    await page.getByRole('tab', { name: 'Nắn mặt' }).click();
+    await setSlider(page, 'Kích thước mắt', 60);
     await expect.poll(checksum, { timeout: 10000 }).not.toBe(withLipstick.checksum);
   });
 
@@ -33,8 +33,8 @@ test.describe('beauty', () => {
     await openSample(page);
     await page.getByTestId('tool-beauty').click();
     await expect(page.getByTestId('beauty-panel')).toBeVisible();
-    await page.getByRole('tab', { name: 'Liquify' }).click();
-    await page.getByRole('button', { name: 'Bulge' }).click();
+    await page.getByRole('tab', { name: 'Kéo tay' }).click();
+    await page.getByRole('button', { name: 'Phồng' }).click();
     const before = await previewStats(page);
     await dragOnImage(page, [0.3, 0.6], [0.32, 0.62], 3);
     expect(await storeState<number>(page, 'snapshot.portrait.liquify.length')).toBe(1);
@@ -42,14 +42,14 @@ test.describe('beauty', () => {
     await page.waitForTimeout(200);
     const after = await previewStats(page);
     expect(after.checksum).not.toBe(before.checksum);
-    await page.getByRole('button', { name: 'Undo stroke' }).click();
+    await page.getByRole('button', { name: 'Hoàn tác nét' }).click();
     expect(await storeState<number>(page, 'snapshot.portrait.liquify.length')).toBe(0);
 
-    await page.getByRole('tab', { name: 'Blemish' }).click();
+    await page.getByRole('tab', { name: 'Xoá mụn' }).click();
     const box = (await page.getByTestId('interaction-layer').boundingBox())!;
     await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.62);
     expect(await storeState<number>(page, 'snapshot.portrait.blemishSpots.length')).toBe(1);
-    await page.getByRole('button', { name: 'Undo spot' }).click();
+    await page.getByRole('button', { name: 'Hoàn tác điểm' }).click();
     expect(await storeState<number>(page, 'snapshot.portrait.blemishSpots.length')).toBe(0);
 
     // Face-dependent artefacts with synthetic landmarks (no detector needed).
@@ -71,7 +71,7 @@ test.describe('beauty', () => {
         ) => ImageData | null;
         defaultPortraitSettings: () => { makeup: Makeup };
       };
-      const core = (window as unknown as { __pb: { core: CoreApi } }).__pb.core;
+      const core = (window as unknown as { __mb: { core: CoreApi } }).__mb.core;
       const points = Array.from({ length: 478 }, (_, i) => {
         const a = (i / 478) * Math.PI * 2;
         return { x: 0.5 + Math.cos(a) * 0.12, y: 0.5 + Math.sin(a) * 0.16, z: 0 };

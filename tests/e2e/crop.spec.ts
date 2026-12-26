@@ -12,8 +12,8 @@ test.describe('crop and geometry', () => {
     await page.getByTestId('rotate-90').click();
     await page.getByTestId('flip-h').click();
     await page.waitForTimeout(150);
-    await setSlider(page, 'Straighten', 5);
-    await setSlider(page, 'Vertical', 30);
+    await setSlider(page, 'Nắn thẳng', 5);
+    await setSlider(page, 'Dọc', 30);
     await page.waitForTimeout(400);
     await page.getByTestId('crop-apply').click();
     await expect(page.getByTestId('crop-overlay')).toBeHidden();

@@ -27,14 +27,10 @@ export interface InteractionState {
   liquifyStrength: number;
   liquifyRadius: number;
   beautyMode: BeautyMode;
-  aiMask: HTMLCanvasElement | null;
-  aiMaskVersion: number;
-  aiMaskPainting: boolean;
   cropDraft: CropDraft | null;
   zoom: number;
   pan: { x: number; y: number };
-  set: (patch: Partial<Omit<InteractionState, 'set' | 'bumpMask' | 'resetView'>>) => void;
-  bumpMask: () => void;
+  set: (patch: Partial<Omit<InteractionState, 'set' | 'resetView'>>) => void;
   resetView: () => void;
 }
 
@@ -49,13 +45,9 @@ export const useInteractionStore = create<InteractionState>((set) => ({
   liquifyStrength: 0.5,
   liquifyRadius: 0.08,
   beautyMode: 'skin',
-  aiMask: null,
-  aiMaskVersion: 0,
-  aiMaskPainting: false,
   cropDraft: null,
   zoom: 1,
   pan: { x: 0, y: 0 },
   set: (patch) => set(patch),
-  bumpMask: () => set((s) => ({ aiMaskVersion: s.aiMaskVersion + 1 })),
   resetView: () => set({ zoom: 1, pan: { x: 0, y: 0 } }),
 }));

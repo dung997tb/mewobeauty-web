@@ -13,11 +13,12 @@ test.describe('collage and batch', () => {
     await expect(page.getByTestId('collage')).toBeVisible();
     await page.getByTestId('collage-files').setInputFiles(files);
     await expect(page.getByTestId('collage-preview')).toBeVisible();
+    await page.getByTestId('collage-mode-grid').click();
     await page.getByRole('button', { name: 'One + two' }).click();
     await page.getByTestId('collage-mode-poster').click();
     await expect(page.getByTestId('collage-preview')).toBeVisible();
     await page.getByTestId('collage-mode-stitch').click();
-    await page.getByRole('button', { name: 'Horizontal' }).click();
+    await page.getByRole('button', { name: 'Ngang' }).click();
     await page.getByTestId('collage-finish').click();
     await expect(page.getByTestId('editor')).toBeVisible();
     const w = await storeState<number>(page, 'snapshot.source.full.width');
@@ -55,7 +56,7 @@ test.describe('collage and batch', () => {
     const download = page.waitForEvent('download');
     await page.getByTestId('batch-run').click();
     const file = await download;
-    expect(file.suggestedFilename()).toMatch(/batch-2\.zip$/);
+    expect(file.suggestedFilename()).toMatch(/hang-loat-2\.zip$/);
     const bytes = (await import('node:fs')).readFileSync((await file.path())!);
     expect(bytes.readUInt32LE(0)).toBe(0x04034b50);
     expect(bytes.includes(Buffer.from('one-edited.jpg'))).toBe(true);

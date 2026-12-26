@@ -14,18 +14,33 @@ export function useRenderer(): RefObject<HTMLCanvasElement | null> {
   const frameRef = useRef<number | null>(null);
   const snapshot = useEditorStore((s) => s.snapshot);
   const faces = useEditorStore((s) => s.faces);
+  const pose = useEditorStore((s) => s.pose);
+  const personMask = useEditorStore((s) => s.personMask);
   const compare = useEditorStore((s) => s.compare);
   const toast = useEditorStore((s) => s.toast);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const onLost = (e: Event): void => {
+      e.preventDefault();
+      toast('Bộ xử lý ảnh tạm ngắt do thiếu bộ nhớ. MewoBeauty đang khôi phục…', 'error');
+      const gl = canvas.getContext('webgl2');
+      gl?.getExtension('WEBGL_lose_context')?.restoreContext();
+    };
+    canvas.addEventListener('webglcontextlost', onLost);
     try {
       rendererRef.current = new Renderer(canvas);
     } catch (error) {
-      toast(error instanceof Error ? error.message : 'WebGL is not available.', 'error');
+      toast(
+        error instanceof Error
+          ? error.message
+          : 'Trình duyệt không có WebGL2 — MewoBeauty chuyển sang chế độ nhẹ.',
+        'error',
+      );
     }
     return () => {
+      canvas.removeEventListener('webglcontextlost', onLost);
       rendererRef.current?.dispose(false);
       rendererRef.current = null;
       sourceRef.current = null;
@@ -51,13 +66,13 @@ export function useRenderer(): RefObject<HTMLCanvasElement | null> {
             portrait: null,
           });
         } else {
-          renderer.render(resolveRenderState(snapshot, faces));
+          renderer.render(resolveRenderState(snapshot, faces, pose, personMask));
         }
       } catch (error) {
-        toast(error instanceof Error ? error.message : 'Rendering failed.', 'error');
+        toast(error instanceof Error ? error.message : 'Hiển thị ảnh thất bại.', 'error');
       }
     });
-  }, [snapshot, faces, compare, toast]);
+  }, [snapshot, faces, pose, personMask, compare, toast]);
 
   return canvasRef;
 }

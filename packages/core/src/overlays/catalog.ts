@@ -1,4 +1,4 @@
-/** Fonts offered by the Text tool. The first group is always available; the rest load from Google Fonts. */
+/** Font chữ hệ thống của MewoBeauty — không tải font từ mạng, hỗ trợ tiếng Việt theo font máy. */
 export interface FontOption {
   family: string;
   label: string;
@@ -7,21 +7,15 @@ export interface FontOption {
 }
 
 export const FONT_OPTIONS: readonly FontOption[] = [
-  { family: 'Inter', label: 'Inter', fallback: 'system-ui, sans-serif' },
-  { family: 'Playfair Display', label: 'Playfair', fallback: 'Georgia, serif' },
-  { family: 'Bebas Neue', label: 'Bebas', fallback: 'Impact, sans-serif' },
-  { family: 'Pacifico', label: 'Pacifico', fallback: 'cursive' },
-  { family: 'Caveat', label: 'Caveat', fallback: 'cursive' },
-  { family: 'Lobster', label: 'Lobster', fallback: 'cursive' },
-  { family: 'Oswald', label: 'Oswald', fallback: 'Arial Narrow, sans-serif' },
-  { family: 'Montserrat', label: 'Montserrat', fallback: 'Helvetica, sans-serif' },
-  { family: 'Dancing Script', label: 'Dancing', fallback: 'cursive' },
-  { family: 'Abril Fatface', label: 'Abril', fallback: 'Georgia, serif' },
-  { family: 'Space Mono', label: 'Space Mono', fallback: 'Courier New, monospace' },
-  { family: 'Noto Sans', label: 'Noto Sans', fallback: 'system-ui, sans-serif' },
-  { family: 'Georgia', label: 'Georgia', fallback: 'serif' },
-  { family: 'Impact', label: 'Impact', fallback: 'sans-serif' },
-  { family: 'Courier New', label: 'Courier', fallback: 'monospace' },
+  { family: 'system-ui', label: 'Hiện đại', fallback: 'sans-serif' },
+  { family: 'Georgia', label: 'Serif cổ điển', fallback: 'serif' },
+  { family: 'Times New Roman', label: 'Times', fallback: 'serif' },
+  { family: 'Impact', label: 'Đậm áp phích', fallback: 'sans-serif' },
+  { family: 'Arial Narrow', label: 'Hẹp', fallback: 'sans-serif' },
+  { family: 'Verdana', label: 'Verdana', fallback: 'sans-serif' },
+  { family: 'Courier New', label: 'Máy đánh chữ', fallback: 'monospace' },
+  { family: 'Comic Sans MS', label: 'Vui nhộn', fallback: 'cursive' },
+  { family: 'Brush Script MT', label: 'Chữ viết tay', fallback: 'cursive' },
 ];
 
 /** Returns a CSS font-family string with fallbacks for the given family. */
@@ -40,7 +34,7 @@ export interface StickerPack {
 export const STICKER_PACKS: readonly StickerPack[] = [
   {
     id: 'faces',
-    name: 'Faces',
+    name: 'Mặt cười',
     items: [
       '😀',
       '😂',
@@ -66,7 +60,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'hearts',
-    name: 'Hearts',
+    name: 'Trái tim',
     items: [
       '❤️',
       '🧡',
@@ -92,7 +86,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'animals',
-    name: 'Animals',
+    name: 'Động vật',
     items: [
       '🐶',
       '🐱',
@@ -118,7 +112,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'food',
-    name: 'Food',
+    name: 'Ẩm thực',
     items: [
       '🍎',
       '🍓',
@@ -144,7 +138,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'nature',
-    name: 'Nature',
+    name: 'Thiên nhiên',
     items: [
       '🌸',
       '🌺',
@@ -170,7 +164,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'party',
-    name: 'Party',
+    name: 'Tiệc tùng',
     items: [
       '🎉',
       '🎊',
@@ -196,7 +190,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'travel',
-    name: 'Travel',
+    name: 'Du lịch',
     items: [
       '✈️',
       '🚗',
@@ -222,7 +216,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'symbols',
-    name: 'Symbols',
+    name: 'Ký hiệu',
     items: [
       '✅',
       '❌',
@@ -248,7 +242,7 @@ export const STICKER_PACKS: readonly StickerPack[] = [
   },
   {
     id: 'hands',
-    name: 'Hands',
+    name: 'Bàn tay',
     items: [
       '👍',
       '👎',
@@ -312,7 +306,7 @@ export const FRAME_STYLES: readonly FrameStyle[] = [
   { id: 'film', name: 'Film strip', description: 'Black film edges with sprocket holes.' },
   { id: 'inset', name: 'Inner shadow', description: 'Soft dark edge fading inwards.' },
   { id: 'glow', name: 'Glow', description: 'Soft light edge fading inwards.' },
-  { id: 'dashed', name: 'Dashed', description: 'Dashed outline.' },
+  { id: 'dashed', name: 'Nét đứt', description: 'Dashed outline.' },
   { id: 'torn', name: 'Torn paper', description: 'Rough irregular paper edge.' },
   { id: 'stamp', name: 'Stamp', description: 'Postage-stamp scalloped edge.' },
   { id: 'gradient', name: 'Gradient', description: 'Colour fading in from the edges.' },

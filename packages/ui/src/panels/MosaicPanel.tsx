@@ -8,10 +8,10 @@ import { Slider } from '../components/common/Slider';
 import { PanelHeader, Hint } from '../components/common/Section';
 
 const STYLES: { id: MosaicStyle; label: string }[] = [
-  { id: 'pixel', label: 'Pixels' },
-  { id: 'blur', label: 'Blur' },
-  { id: 'hex', label: 'Hexagons' },
-  { id: 'crystal', label: 'Crystal' },
+  { id: 'pixel', label: 'Điểm ảnh' },
+  { id: 'blur', label: 'Làm mờ' },
+  { id: 'hex', label: 'Lục giác' },
+  { id: 'crystal', label: 'Pha lê' },
 ];
 
 /** Paint a mosaic / blur over faces, plates and private details. */
@@ -29,7 +29,7 @@ export function MosaicPanel() {
   return (
     <div data-testid="mosaic-panel">
       <PanelHeader
-        title="Mosaic"
+        title="Che mờ"
         right={
           <div className="flex gap-1">
             <Button
@@ -67,7 +67,7 @@ export function MosaicPanel() {
         ))}
       </ChipRow>
       <Slider
-        label="Brush size"
+        label="Cỡ cọ"
         min={5}
         max={200}
         defaultValue={30}
@@ -75,7 +75,7 @@ export function MosaicPanel() {
         onChange={(v) => i.set({ brushSize: v / 1000 })}
       />
       <Slider
-        label="Block size"
+        label="Cỡ khối"
         min={5}
         max={80}
         defaultValue={20}

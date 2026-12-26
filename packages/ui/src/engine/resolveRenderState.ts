@@ -1,4 +1,5 @@
 import {
+  buildBodyField,
   buildMakeupOverlay,
   buildPortraitMask,
   buildRecipeLut,
@@ -9,7 +10,9 @@ import {
   type DisplacementField,
   type FaceLandmarks,
   type Lut3D,
+  type PersonMask,
   type PortraitRenderInput,
+  type PoseLandmarks,
   type RenderState,
 } from '@photoditor-buddy/core';
 import type { EditSnapshot } from '../store/types';
@@ -51,7 +54,12 @@ class PortraitCache {
   private fieldVersion = 0;
   private facesRef: FaceLandmarks[] | null = null;
 
-  resolve(snapshot: EditSnapshot, faces: FaceLandmarks[] | null): PortraitRenderInput | null {
+  resolve(
+    snapshot: EditSnapshot,
+    faces: FaceLandmarks[] | null,
+    pose: PoseLandmarks | null = null,
+    personMask: PersonMask | null = null,
+  ): PortraitRenderInput | null {
     const p = snapshot.portrait;
     const width = snapshot.source.preview.width;
     const height = snapshot.source.preview.height;
@@ -87,9 +95,37 @@ class PortraitCache {
       this.makeupKey = '';
     }
 
-    const fieldKey = `${width}x${height}|${JSON.stringify(p.reshape)}|${p.liquify.length}|${p.liquify.reduce((n, s) => n + s.points.length, 0)}`;
+    const fieldKey = `${width}x${height}|${JSON.stringify(p.reshape)}|${JSON.stringify(snapshot.body)}|${pose ? 'pose' : 'nopose'}|${personMask ? 'mask' : 'nomask'}|${p.liquify.length}|${p.liquify.reduce((n, s) => n + s.points.length, 0)}`;
     if (fieldKey !== this.fieldKey || facesChanged) {
-      this.field = buildReshapeField(faces ?? [], p.reshape, p.liquify, width, height);
+      const faceField = buildReshapeField(faces ?? [], p.reshape, p.liquify, width, height);
+      const bodyField = buildBodyField(pose, snapshot.body, width, height, personMask);
+      if (faceField && bodyField) {
+        // Hai field cùng kích thước tối đa 256; cộng offset khi khớp size, lệch size thì lấy mẫu gần nhất.
+        const merged = {
+          width: faceField.width,
+          height: faceField.height,
+          data: new Float32Array(faceField.data),
+        };
+        for (let y = 0; y < merged.height; y++) {
+          const by = Math.min(
+            bodyField.height - 1,
+            Math.floor((y / merged.height) * bodyField.height),
+          );
+          for (let x = 0; x < merged.width; x++) {
+            const bx = Math.min(
+              bodyField.width - 1,
+              Math.floor((x / merged.width) * bodyField.width),
+            );
+            const bi = (by * bodyField.width + bx) * 2;
+            const mi = (y * merged.width + x) * 2;
+            merged.data[mi] = merged.data[mi]! + bodyField.data[bi]!;
+            merged.data[mi + 1] = merged.data[mi + 1]! + bodyField.data[bi + 1]!;
+          }
+        }
+        this.field = merged;
+      } else {
+        this.field = faceField ?? bodyField;
+      }
       this.fieldKey = fieldKey;
       this.fieldVersion++;
     }
@@ -117,6 +153,8 @@ const portraitCache = new PortraitCache();
 export function resolveRenderState(
   snapshot: EditSnapshot,
   faces: FaceLandmarks[] | null,
+  pose: PoseLandmarks | null = null,
+  personMask: PersonMask | null = null,
 ): RenderState {
   const adjustments = effectiveAdjustments(snapshot);
   const { lut, intensity } = resolveLut(snapshot);
@@ -127,6 +165,6 @@ export function resolveRenderState(
     adjustments: withLut,
     lut,
     effect: snapshot.effect,
-    portrait: portraitCache.resolve(snapshot, faces),
+    portrait: portraitCache.resolve(snapshot, faces, pose, personMask),
   };
 }

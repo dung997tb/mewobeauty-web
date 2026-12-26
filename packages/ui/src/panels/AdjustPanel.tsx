@@ -21,13 +21,13 @@ import { CurveEditor } from '../components/editor/CurveEditor';
 type Tab = 'light' | 'color' | 'detail' | 'effects' | 'hsl' | 'curves' | 'tone' | 'lut';
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: 'light', label: 'Light' },
-  { id: 'color', label: 'Colour' },
-  { id: 'detail', label: 'Detail' },
-  { id: 'effects', label: 'Effects' },
+  { id: 'light', label: 'Ánh sáng' },
+  { id: 'color', label: 'Màu sắc' },
+  { id: 'detail', label: 'Chi tiết' },
+  { id: 'effects', label: 'Hiệu ứng' },
   { id: 'hsl', label: 'HSL' },
-  { id: 'curves', label: 'Curves' },
-  { id: 'tone', label: 'Tone' },
+  { id: 'curves', label: 'Đường cong' },
+  { id: 'tone', label: 'Tông' },
   { id: 'lut', label: 'LUT' },
 ];
 
@@ -93,14 +93,14 @@ export function AdjustPanel() {
       commit({ adjustments: next, userLut: lut });
       toast(`Loaded LUT "${lut.title}" (${lut.size}³).`, 'success');
     } catch (error) {
-      toast(error instanceof Error ? error.message : 'Could not read the LUT file.', 'error');
+      toast(error instanceof Error ? error.message : 'Không đọc được file LUT.', 'error');
     }
   };
 
   return (
     <div data-testid="adjust-panel">
       <PanelHeader
-        title="Adjust"
+        title="Chỉnh màu"
         right={
           <div className="flex gap-1">
             <Button
@@ -150,7 +150,7 @@ export function AdjustPanel() {
           {(['hue', 'saturation', 'luminance'] as const).map((k) => (
             <Slider
               key={k}
-              label={k === 'hue' ? 'Hue' : k === 'saturation' ? 'Saturation' : 'Luminance'}
+              label={k === 'hue' ? 'Hue' : k === 'saturation' ? 'Độ bão hoà' : 'Luminance'}
               min={-100}
               max={100}
               value={a.hsl[band][k]}
@@ -184,7 +184,7 @@ export function AdjustPanel() {
           <CurveEditor
             points={a.curves[curveChannel]}
             color={
-              { rgb: '#ffb454', red: '#f87171', green: '#4ade80', blue: '#60a5fa' }[curveChannel]
+              { rgb: '#f472b6', red: '#f87171', green: '#4ade80', blue: '#60a5fa' }[curveChannel]
             }
             onChange={(pts) =>
               patch((d) => {
@@ -240,14 +240,14 @@ export function AdjustPanel() {
               Matte
             </Button>
           </div>
-          <Hint>Drag points, tap the line to add one, double-tap a point to remove it.</Hint>
+          <Hint>Kéo điểm, chạm đường để thêm điểm, chạm đúp điểm để xoá.</Hint>
         </div>
       )}
       {tab === 'tone' && (
         <div>
           <Section title="Split toning">
             <Slider
-              label="Highlight hue"
+              label="Tông vùng sáng"
               min={0}
               max={360}
               defaultValue={45}
@@ -265,7 +265,7 @@ export function AdjustPanel() {
               }
             />
             <Slider
-              label="Highlight strength"
+              label="Độ vùng sáng"
               min={0}
               max={100}
               value={a.splitToning.highlightSaturation}
@@ -281,7 +281,7 @@ export function AdjustPanel() {
               }
             />
             <Slider
-              label="Shadow hue"
+              label="Tông vùng tối"
               min={0}
               max={360}
               defaultValue={220}
@@ -299,7 +299,7 @@ export function AdjustPanel() {
               }
             />
             <Slider
-              label="Shadow strength"
+              label="Độ vùng tối"
               min={0}
               max={100}
               value={a.splitToning.shadowSaturation}
@@ -315,7 +315,7 @@ export function AdjustPanel() {
               }
             />
             <Slider
-              label="Balance"
+              label="Cân bằng"
               min={-100}
               max={100}
               value={a.splitToning.balance}
@@ -376,7 +376,7 @@ export function AdjustPanel() {
             <div className="mt-2">
               <div className="text-xs text-muted">Loaded: {snapshot.userLut.title}</div>
               <Slider
-                label="LUT strength"
+                label="Độ LUT"
                 min={0}
                 max={100}
                 defaultValue={100}

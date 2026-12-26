@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Standalone web app and iframe embed host for photoditor-buddy.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@photoditor-buddy/ai": "*",
     "@photoditor-buddy/core": "*",
     "@photoditor-buddy/ui": "*",
     "react": "^19.3.0",

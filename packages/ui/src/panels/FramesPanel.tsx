@@ -19,7 +19,7 @@ export function FramesPanel() {
   return (
     <div data-testid="frames-panel">
       <PanelHeader
-        title="Frames"
+        title="Khung"
         right={
           layer && (
             <Button size="sm" variant="ghost" onClick={() => removeLayer(layer.id)}>
@@ -46,12 +46,12 @@ export function FramesPanel() {
       {layer ? (
         <div className="mt-2">
           <ColorPicker
-            label="Colour"
+            label="Màu sắc"
             value={layer.color}
             onChange={(c) => updateLayer(layer.id, { color: c })}
           />
           <Slider
-            label="Thickness"
+            label="Độ dày"
             min={1}
             max={150}
             defaultValue={30}
@@ -61,7 +61,7 @@ export function FramesPanel() {
           />
           {layer.frameId === 'rounded' && (
             <Slider
-              label="Corner radius"
+              label="Bo góc"
               min={0}
               max={300}
               defaultValue={50}
@@ -71,7 +71,7 @@ export function FramesPanel() {
             />
           )}
           <Slider
-            label="Opacity"
+            label="Độ đậm"
             min={0}
             max={100}
             defaultValue={100}
@@ -81,7 +81,7 @@ export function FramesPanel() {
           />
         </div>
       ) : (
-        <Hint>Pick a frame style. You can change its colour and thickness afterwards.</Hint>
+        <Hint>Chọn kiểu khung, sau đó đổi màu và độ dày tuỳ ý.</Hint>
       )}
     </div>
   );

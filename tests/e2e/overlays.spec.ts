@@ -10,10 +10,10 @@ test.describe('text, stickers, frames, doodle, mosaic, watermark, layers', () =>
     await page.getByTestId('text-content').fill('Hello world');
     await page.getByTestId('text-content').blur();
     expect(await storeState<string>(page, 'snapshot.overlays.0.text')).toBe('Hello world');
-    await page.getByRole('button', { name: 'Bebas' }).click();
+    await page.getByRole('button', { name: 'Đậm áp phích' }).click();
     expect(await storeState<string>(page, 'snapshot.overlays.0.fontFamily')).toBe('Bebas Neue');
-    await setSlider(page, 'Curve', 50);
-    await setSlider(page, 'Size', 120);
+    await setSlider(page, 'Cong chữ', 50);
+    await setSlider(page, 'Kích thước', 120);
     // Drag the text from the centre towards the top-left.
     await dragOnImage(page, [0.5, 0.5], [0.3, 0.3]);
     const x = await storeState<number>(page, 'snapshot.overlays.0.x');
@@ -36,9 +36,9 @@ test.describe('text, stickers, frames, doodle, mosaic, watermark, layers', () =>
   }) => {
     await openSample(page);
     await page.getByTestId('tool-stickers').click();
-    await page.getByRole('button', { name: 'Add sticker 😀' }).click();
-    await page.getByRole('button', { name: 'Hearts' }).click();
-    await page.getByRole('button', { name: 'Add sticker ❤️', exact: true }).click();
+    await page.getByRole('button', { name: 'Thêm sticker 😀' }).click();
+    await page.getByRole('button', { name: 'Trái tim' }).click();
+    await page.getByRole('button', { name: 'Thêm sticker ❤️', exact: true }).click();
     expect(await storeState<number>(page, 'snapshot.overlays.length')).toBe(2);
     await page.getByTestId('tool-frames').click();
     await page.getByTestId('frame-polaroid').click();
@@ -50,15 +50,15 @@ test.describe('text, stickers, frames, doodle, mosaic, watermark, layers', () =>
     await page.getByTestId('add-watermark').click();
     await page.getByTestId('watermark-text').fill('© me');
     await page.getByTestId('watermark-text').blur();
-    await page.getByRole('button', { name: 'Tile across photo' }).click();
+    await page.getByRole('button', { name: 'Lặp khắp ảnh' }).click();
     expect(await storeState<boolean>(page, 'snapshot.overlays.3.tile')).toBe(true);
     await page.getByTestId('tool-layers').click();
     const items = page.getByTestId('layers-panel').locator('li');
     await expect(items).toHaveCount(4);
     await expect(items.first()).toContainText('Watermark');
-    await items.nth(3).getByRole('button', { name: 'Up' }).click();
+    await items.nth(3).getByRole('button', { name: 'Lên' }).click();
     expect(await storeState<string>(page, 'snapshot.overlays.1.type')).toBe('sticker');
-    await items.first().getByRole('button', { name: 'Delete' }).click();
+    await items.first().getByRole('button', { name: 'Xoá' }).click();
     await expect(items).toHaveCount(3);
     // Keyboard delete on a selected layer.
     await items.first().locator('button').first().click();
@@ -81,7 +81,7 @@ test.describe('text, stickers, frames, doodle, mosaic, watermark, layers', () =>
     await dragOnImage(page, [0.3, 0.6], [0.7, 0.6]);
     expect(await storeState<string>(page, 'snapshot.overlays.1.type')).toBe('mosaic');
     expect(await storeState<string>(page, 'snapshot.overlays.1.strokes.0.style')).toBe('hex');
-    await page.getByRole('button', { name: 'Clear' }).click();
+    await page.getByRole('button', { name: 'Xoá hết' }).click();
     expect(await storeState<number>(page, 'snapshot.overlays.1.strokes.length')).toBe(0);
     // Global undo restores the mosaic stroke.
     await page.getByTestId('undo').click();

@@ -23,7 +23,7 @@ export function LayerCommonControls({
     <div>
       {sizeKey && sizeValue !== null && (
         <Slider
-          label="Size"
+          label="Kích thước"
           min={10}
           max={600}
           value={sizeValue}
@@ -34,7 +34,7 @@ export function LayerCommonControls({
         />
       )}
       <Slider
-        label="Rotation"
+        label="Góc xoay"
         min={-180}
         max={180}
         value={Math.round(layer.rotation)}
@@ -43,7 +43,7 @@ export function LayerCommonControls({
         onCommit={(v) => updateLayer(layer.id, { rotation: v })}
       />
       <Slider
-        label="Opacity"
+        label="Độ đậm"
         min={0}
         max={100}
         defaultValue={100}
@@ -53,17 +53,17 @@ export function LayerCommonControls({
       />
       <div className="flex gap-1 mt-1">
         <IconButton
-          label="Bring forward"
+          label="Đưa lên trước"
           icon={<ArrowUp size={16} />}
           onClick={() => moveLayer(layer.id, 'up')}
         />
         <IconButton
-          label="Send backward"
+          label="Đưa ra sau"
           icon={<ArrowDown size={16} />}
           onClick={() => moveLayer(layer.id, 'down')}
         />
         <IconButton
-          label="Duplicate"
+          label="Nhân bản"
           icon={<Copy size={16} />}
           onClick={() =>
             addLayer({
@@ -75,7 +75,7 @@ export function LayerCommonControls({
           }
         />
         <IconButton
-          label="Delete layer"
+          label="Xoá lớp"
           icon={<Trash2 size={16} />}
           className="text-danger"
           onClick={() => removeLayer(layer.id)}

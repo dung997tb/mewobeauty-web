@@ -7,6 +7,7 @@ import { PanelHost } from './PanelHost';
 import { ToolRail } from './ToolRail';
 import { TopBar } from './TopBar';
 import { Viewport } from './Viewport';
+import { GuidedBar } from './GuidedBar';
 
 /** Layout of the editor screen. Desktop: rail | viewport | panel. Phone: viewport / panel / dock. */
 export function EditorShell() {
@@ -17,6 +18,7 @@ export function EditorShell() {
   return (
     <div className="h-full flex flex-col" data-testid="editor">
       <TopBar onExport={() => setExportOpen(true)} onOpenSettings={() => setSettingsOpen(true)} />
+      <GuidedBar />
       {desktop ? (
         <div className="flex-1 min-h-0 flex">
           <ToolRail />

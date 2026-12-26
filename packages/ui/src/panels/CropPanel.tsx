@@ -98,7 +98,7 @@ export function CropPanel() {
 
   const apply = (): void => {
     const original = originalRef.current;
-    setBusy({ message: 'Applying crop…' });
+    setBusy({ message: 'Đang cắt ảnh…' });
     // Let the busy overlay paint before the (synchronous) bake.
     setTimeout(() => {
       try {
@@ -130,7 +130,7 @@ export function CropPanel() {
         commitSource(cropped, { keepOverlays: true });
         setTool(null);
       } catch (error) {
-        toast(error instanceof Error ? error.message : 'Crop failed.', 'error');
+        toast(error instanceof Error ? error.message : 'Cắt ảnh thất bại.', 'error');
       } finally {
         setBusy(null);
       }
@@ -145,7 +145,7 @@ export function CropPanel() {
   return (
     <div data-testid="crop-panel">
       <PanelHeader title="Crop & rotate" />
-      <Section title="Aspect ratio">
+      <Section title="Tỉ lệ khung">
         <ChipRow>
           {ASPECT_PRESETS.map((p) => (
             <Chip
@@ -162,20 +162,20 @@ export function CropPanel() {
       <Section title="Rotate & flip">
         <div className="flex gap-2">
           <IconButton
-            label="Rotate 90°"
+            label="Xoay 90°"
             icon={<RotateCw size={18} />}
             onClick={() => update({ rotation: ((draft.rotation + 1) % 4) as 0 | 1 | 2 | 3 })}
             data-testid="rotate-90"
           />
           <IconButton
-            label="Flip horizontal"
+            label="Lật ngang"
             icon={<FlipHorizontal2 size={18} />}
             active={draft.flipHorizontal}
             onClick={() => update({ flipHorizontal: !draft.flipHorizontal })}
             data-testid="flip-h"
           />
           <IconButton
-            label="Flip vertical"
+            label="Lật dọc"
             icon={<FlipVertical2 size={18} />}
             active={draft.flipVertical}
             onClick={() => update({ flipVertical: !draft.flipVertical })}
@@ -183,7 +183,7 @@ export function CropPanel() {
           />
         </div>
         <Slider
-          label="Straighten"
+          label="Nắn thẳng"
           min={-45}
           max={45}
           step={0.5}
@@ -194,7 +194,7 @@ export function CropPanel() {
       </Section>
       <Section title="Perspective">
         <Slider
-          label="Vertical"
+          label="Dọc"
           min={-100}
           max={100}
           value={draft.perspectiveV}
@@ -203,14 +203,14 @@ export function CropPanel() {
           description="Fixes buildings leaning backwards or forwards."
         />
         <Slider
-          label="Horizontal"
+          label="Ngang"
           min={-100}
           max={100}
           value={draft.perspectiveH}
           onChange={(v) => update({ perspectiveH: v }, false)}
           onCommit={(v) => update({ perspectiveH: v })}
         />
-        <Hint>Perspective previews when you release the slider.</Hint>
+        <Hint>Phối cảnh hiện khi bạn thả slider.</Hint>
       </Section>
       <div className="flex gap-2 mt-3">
         <Button block onClick={cancel} data-testid="crop-cancel">

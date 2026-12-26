@@ -37,7 +37,7 @@ export function Modal({ open, title, onClose, children, footer, wide }: ModalPro
       >
         <div className="flex items-center justify-between px-4 h-12 border-b border-border shrink-0">
           <h2 className="font-semibold text-sm">{title}</h2>
-          <IconButton label="Close" icon={<X size={18} />} onClick={onClose} size="sm" />
+          <IconButton label="Đóng" icon={<X size={18} />} onClick={onClose} size="sm" />
         </div>
         <div className="overflow-y-auto px-4 py-3 text-sm">{children}</div>
         {footer && (

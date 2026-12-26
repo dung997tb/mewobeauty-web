@@ -17,7 +17,6 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
   const resetEdits = useEditorStore((s) => s.resetEdits);
   const setCompare = useEditorStore((s) => s.setCompare);
   const goHome = useEditorStore((s) => s.goHome);
-  const embed = useEditorStore((s) => s.embed);
   const fileName = useEditorStore((s) => s.snapshot?.source.fileName ?? '');
   return (
     <header
@@ -25,10 +24,15 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
       data-testid="topbar"
     >
       <IconButton
-        label="Back to home"
+        label="Về trang chủ"
         icon={<ChevronLeft size={20} />}
         onClick={() => {
-          if (window.confirm('Leave this photo? Unsaved edits will be lost.')) goHome();
+          if (
+            window.confirm(
+              'Rời ảnh này? Bản nháp đã lưu trên máy, bạn chỉnh tiếp được ở trang chủ.',
+            )
+          )
+            goHome();
         }}
       />
       <div className="hidden sm:block text-xs text-muted truncate max-w-[160px]" title={fileName}>
@@ -36,21 +40,21 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
       </div>
       <div className="flex-1" />
       <IconButton
-        label="Undo"
+        label="Hoàn tác"
         icon={<Undo2 size={18} />}
         onClick={undo}
         disabled={!canUndo}
         data-testid="undo"
       />
       <IconButton
-        label="Redo"
+        label="Làm lại"
         icon={<Redo2 size={18} />}
         onClick={redo}
         disabled={!canRedo}
         data-testid="redo"
       />
       <IconButton
-        label="Hold to compare with original"
+        label="Giữ để so với ảnh gốc"
         icon={<Eye size={18} />}
         onPointerDown={() => setCompare(true)}
         onPointerUp={() => setCompare(false)}
@@ -62,16 +66,15 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
         data-testid="compare"
       />
       <IconButton
-        label="Reset all edits"
+        label="Đặt lại mọi chỉnh sửa"
         icon={<RotateCcw size={18} />}
         onClick={() => {
-          if (window.confirm('Remove all edits and start again from the original photo?'))
-            resetEdits();
+          if (window.confirm('Xoá mọi chỉnh sửa và bắt đầu lại từ ảnh gốc?')) resetEdits();
         }}
         disabled={!canUndo}
       />
       <IconButton
-        label="Settings"
+        label="Cài đặt"
         icon={<Settings size={18} />}
         onClick={onOpenSettings}
         data-testid="open-settings"
@@ -84,7 +87,7 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
         className="ml-1"
         data-testid="export-button"
       >
-        {embed?.doneLabel ?? 'Export'}
+        Lưu ảnh
       </Button>
     </header>
   );

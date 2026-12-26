@@ -37,7 +37,7 @@ export function WatermarkPanel() {
   return (
     <div data-testid="watermark-panel">
       <PanelHeader
-        title="Watermark"
+        title="Chữ ký"
         right={
           layer ? (
             <Button size="sm" variant="ghost" onClick={() => removeLayer(layer.id)}>
@@ -67,7 +67,7 @@ export function WatermarkPanel() {
             value={layer.text}
             onChange={(e) => patch({ text: e.target.value }, true)}
             onBlur={(e) => patch({ text: e.target.value })}
-            aria-label="Watermark text"
+            aria-label="Chữ ký"
             data-testid="watermark-text"
           />
           <Section title="Position" className="mt-2">
@@ -84,7 +84,7 @@ export function WatermarkPanel() {
               ))}
             </div>
             <Chip active={layer.tile} onClick={() => patch({ tile: !layer.tile })} className="mt-2">
-              Tile across photo
+              Lặp khắp ảnh
             </Chip>
           </Section>
           <ChipRow>
@@ -99,9 +99,9 @@ export function WatermarkPanel() {
               </Chip>
             ))}
           </ChipRow>
-          <ColorPicker label="Colour" value={layer.color} onChange={(c) => patch({ color: c })} />
+          <ColorPicker label="Màu sắc" value={layer.color} onChange={(c) => patch({ color: c })} />
           <Slider
-            label="Size"
+            label="Kích thước"
             min={10}
             max={150}
             defaultValue={30}
@@ -110,7 +110,7 @@ export function WatermarkPanel() {
             onCommit={(v) => patch({ fontSize: v / 1000 })}
           />
           <Slider
-            label="Opacity"
+            label="Độ đậm"
             min={5}
             max={100}
             defaultValue={60}
@@ -119,7 +119,7 @@ export function WatermarkPanel() {
             onCommit={(v) => patch({ opacity: v / 100 })}
           />
           <Slider
-            label="Margin"
+            label="Lề"
             min={0}
             max={150}
             defaultValue={30}

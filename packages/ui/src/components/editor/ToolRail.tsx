@@ -2,7 +2,6 @@ import { useEditorStore } from '../../store/editorStore';
 import { TOOLS } from '../../tools';
 import { ICONS } from '../../icons';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
-import { AiBadge } from '../common/AiBadge';
 
 /** Resolves an icon from the registry by name with a safe fallback. */
 export function LucideIcon({
@@ -22,12 +21,11 @@ export function LucideIcon({
 export function ToolRail() {
   const activeTool = useEditorStore((s) => s.activeTool);
   const setTool = useEditorStore((s) => s.setTool);
-  const embed = useEditorStore((s) => s.embed);
   const desktop = useIsDesktop();
-  const tools = TOOLS.filter((t) => !embed?.tools || embed.tools.includes(t.id));
+  const tools = TOOLS;
   return (
     <nav
-      aria-label="Tools"
+      aria-label="Công cụ"
       className={
         desktop
           ? 'w-[76px] shrink-0 border-r border-border bg-surface overflow-y-auto py-1'
@@ -56,11 +54,6 @@ export function ToolRail() {
           >
             <LucideIcon name={tool.icon} size={22} />
             <span>{tool.label}</span>
-            {tool.ai && (
-              <span className="absolute top-1.5 right-3">
-                <AiBadge kind={tool.ai} compact />
-              </span>
-            )}
           </button>
         );
       })}

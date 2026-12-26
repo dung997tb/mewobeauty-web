@@ -20,11 +20,8 @@
     "paths": {
       "@photoditor-buddy/core": ["./packages/core/src/index.ts"],
       "@photoditor-buddy/core/*": ["./packages/core/src/*"],
-      "@photoditor-buddy/ai": ["./packages/ai/src/index.ts"],
-      "@photoditor-buddy/ai/*": ["./packages/ai/src/*"],
       "@photoditor-buddy/ui": ["./packages/ui/src/index.ts"],
-      "@photoditor-buddy/ui/*": ["./packages/ui/src/*"],
-      "@photoditor-buddy/sdk": ["./packages/sdk/src/index.ts"]
+      "@photoditor-buddy/ui/*": ["./packages/ui/src/*"]
     }
   }
 }

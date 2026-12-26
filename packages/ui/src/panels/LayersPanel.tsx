@@ -10,7 +10,7 @@ function describe(layer: OverlayLayer): string {
     case 'text':
       return `Text: ${layer.text.slice(0, 20) || '(empty)'}`;
     case 'sticker':
-      return layer.kind === 'emoji' ? `Sticker ${layer.emoji}` : 'Image sticker';
+      return layer.kind === 'emoji' ? `Sticker ${layer.emoji}` : 'Sticker ảnh';
     case 'doodle':
       return `Doodle (${layer.strokes.length} strokes)`;
     case 'mosaic':
@@ -34,7 +34,7 @@ export function LayersPanel() {
   const selected = snapshot.overlays.find((l) => l.id === selectedId);
   return (
     <div data-testid="layers-panel">
-      <PanelHeader title="Layers" />
+      <PanelHeader title="Lớp" />
       {layers.length === 0 && (
         <Hint>
           Text, stickers, doodles, mosaic, frames and watermarks appear here. The photo itself is
@@ -68,19 +68,19 @@ export function LayersPanel() {
             />
             <IconButton
               size="sm"
-              label="Up"
+              label="Lên"
               icon={<ArrowUp size={14} />}
               onClick={() => moveLayer(l.id, 'up')}
             />
             <IconButton
               size="sm"
-              label="Down"
+              label="Xuống"
               icon={<ArrowDown size={14} />}
               onClick={() => moveLayer(l.id, 'down')}
             />
             <IconButton
               size="sm"
-              label="Delete"
+              label="Xoá"
               icon={<Trash2 size={14} />}
               className="text-danger"
               onClick={() => removeLayer(l.id)}
@@ -91,7 +91,7 @@ export function LayersPanel() {
       {selected && (
         <div className="mt-2">
           <Slider
-            label="Opacity"
+            label="Độ đậm"
             min={0}
             max={100}
             defaultValue={100}

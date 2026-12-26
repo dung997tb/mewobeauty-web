@@ -1,0 +1,10 @@
+{
+  "name": "MewoBeauty",
+  "short_name": "MewoBeauty",
+  "lang": "vi",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fdf2f8",
+  "theme_color": "#f472b6",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

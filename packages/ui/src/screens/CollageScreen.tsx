@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ImagePlus, Trash2 } from 'lucide-react';
 import {
+  BOOTH_TEMPLATES,
   COLLAGE_LAYOUTS,
+  renderBooth,
   bitmapToCanvas,
   createImageSticker,
   loadImageFromBlob,
@@ -17,7 +19,7 @@ import { IconButton } from '../components/common/IconButton';
 import { Slider } from '../components/common/Slider';
 import { Section, Hint } from '../components/common/Section';
 
-type Mode = 'grid' | 'poster' | 'stitch' | 'freestyle';
+type Mode = 'booth' | 'grid' | 'poster' | 'stitch' | 'freestyle';
 
 interface Photo {
   canvas: HTMLCanvasElement;
@@ -59,7 +61,7 @@ function renderFreestylePreview(
   canvas.width = width;
   canvas.height = width;
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas 2D is not available.');
+  if (!ctx) throw new Error('Trình duyệt không hỗ trợ Canvas 2D.');
   ctx.fillStyle = background;
   ctx.fillRect(0, 0, width, width);
   photos.forEach((photo, i) => {
@@ -85,7 +87,8 @@ export function CollageScreen() {
   const toast = useEditorStore((s) => s.toast);
   const setBusy = useEditorStore((s) => s.setBusy);
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [mode, setMode] = useState<Mode>('grid');
+  const [mode, setMode] = useState<Mode>('booth');
+  const [boothId, setBoothId] = useState<string>(BOOTH_TEMPLATES[0]!.id);
   const [layoutId, setLayoutId] = useState<string | null>(null);
   const [direction, setDirection] = useState<'vertical' | 'horizontal'>('vertical');
   const [gap, setGap] = useState(2);
@@ -115,7 +118,24 @@ export function CollageScreen() {
     return candidates.find((l) => l.id === layoutId) ?? candidates[0] ?? null;
   }, [mode, photos, direction, candidates, layoutId]);
 
+  const boothTemplate = BOOTH_TEMPLATES.find((t) => t.id === boothId) ?? BOOTH_TEMPLATES[0]!;
   const preview = useMemo(() => {
+    if (mode === 'booth') {
+      try {
+        const full = renderBooth(
+          boothTemplate,
+          photos.map((p) => p.canvas),
+        );
+        const scale = 600 / Math.max(full.width, full.height);
+        const small = document.createElement('canvas');
+        small.width = Math.round(full.width * scale);
+        small.height = Math.round(full.height * scale);
+        small.getContext('2d')!.drawImage(full, 0, 0, small.width, small.height);
+        return small;
+      } catch {
+        return null;
+      }
+    }
     if (mode === 'freestyle')
       return photos.length ? renderFreestylePreview(photos, background, 600) : null;
     if (!layout) return null;
@@ -132,11 +152,11 @@ export function CollageScreen() {
     } catch {
       return null;
     }
-  }, [layout, photos, background, gap, radius, mode]);
+  }, [layout, photos, background, gap, radius, mode, boothTemplate]);
 
   const addFiles = async (files: FileList | null): Promise<void> => {
     if (!files?.length) return;
-    setBusy({ message: 'Loading photos…' });
+    setBusy({ message: 'Đang tải ảnh…' });
     const loaded: Photo[] = [];
     for (const file of Array.from(files).slice(0, 9)) {
       try {
@@ -153,7 +173,7 @@ export function CollageScreen() {
         });
         img.bitmap.close();
       } catch (error) {
-        toast(error instanceof Error ? error.message : `Could not load ${file.name}`, 'error');
+        toast(error instanceof Error ? error.message : `Không tải được ${file.name}`, 'error');
       }
     }
     setBusy(null);
@@ -174,7 +194,7 @@ export function CollageScreen() {
       const ctx = base.getContext('2d')!;
       ctx.fillStyle = background;
       ctx.fillRect(0, 0, base.width, base.height);
-      openCanvas(base, 'collage.png');
+      openCanvas(base, 'ghep-anh.png');
       photos.forEach((p, i) => {
         const sticker = createImageSticker(p.canvas);
         const place = freestylePlacement(i, photos.length, p.canvas.width / p.canvas.height);
@@ -184,6 +204,16 @@ export function CollageScreen() {
         sticker.size = place.size;
         addLayer(sticker, i === photos.length - 1);
       });
+      return;
+    }
+    if (mode === 'booth') {
+      openCanvas(
+        renderBooth(
+          boothTemplate,
+          photos.map((p) => p.canvas),
+        ),
+        'photobooth.png',
+      );
       return;
     }
     if (!layout) return;
@@ -196,18 +226,18 @@ export function CollageScreen() {
       radius: radius / 100,
       shadow: mode === 'poster',
     });
-    openCanvas(canvas, 'collage.png');
+    openCanvas(canvas, 'ghep-anh.png');
   };
 
   return (
     <div className="h-full flex flex-col" data-testid="collage">
       <header className="h-12 shrink-0 flex items-center gap-1 px-2 border-b border-border bg-surface">
         <IconButton
-          label="Back"
+          label="Quay lại"
           icon={<ChevronLeft size={20} />}
           onClick={() => setScreen('home')}
         />
-        <h1 className="font-semibold text-sm">Collage</h1>
+        <h1 className="font-semibold text-sm">Photobooth & ghép ảnh</h1>
         <div className="flex-1" />
         <Button
           variant="primary"
@@ -216,7 +246,7 @@ export function CollageScreen() {
           onClick={finish}
           data-testid="collage-finish"
         >
-          Continue in editor
+          Tiếp tục chỉnh
         </Button>
       </header>
       <input
@@ -253,14 +283,16 @@ export function CollageScreen() {
             >
               <ImagePlus className="mx-auto mb-2" />
               {mode === 'freestyle'
-                ? 'Add photos, then arrange them freely in the editor.'
-                : 'Add up to 9 photos to start.'}
+                ? 'Thêm ảnh rồi sắp xếp tự do trong trình chỉnh.'
+                : mode === 'booth'
+                  ? 'Thêm ảnh để đặt vào khung photobooth.'
+                  : 'Thêm tối đa 9 ảnh để bắt đầu.'}
             </button>
           )}
         </div>
         <aside className="lg:w-[340px] shrink-0 border-t lg:border-t-0 lg:border-l border-border bg-surface overflow-y-auto p-3 max-h-[50vh] lg:max-h-none">
           <Section
-            title="Photos"
+            title="Ảnh"
             right={
               <Button
                 size="sm"
@@ -271,7 +303,7 @@ export function CollageScreen() {
                 }}
                 data-testid="collage-add"
               >
-                Add
+                Thêm
               </Button>
             }
           >
@@ -305,7 +337,7 @@ export function CollageScreen() {
                   />
                   <button
                     type="button"
-                    aria-label="Remove photo"
+                    aria-label="Xoá ảnh"
                     className="absolute top-0 right-0 bg-black/60 p-0.5 rounded-bl"
                     onClick={() => setPhotos(photos.filter((_, j) => j !== i))}
                   >
@@ -313,7 +345,7 @@ export function CollageScreen() {
                   </button>
                   <button
                     type="button"
-                    aria-label="Replace photo"
+                    aria-label="Thay ảnh"
                     className="absolute inset-0"
                     onClick={() => {
                       replaceIndex.current = i;
@@ -323,16 +355,17 @@ export function CollageScreen() {
                 </div>
               ))}
             </div>
-            <Hint>Tap a thumbnail to replace it.</Hint>
+            <Hint>Chạm ảnh nhỏ để thay ảnh khác.</Hint>
           </Section>
-          <Section title="Type">
+          <Section title="Kiểu">
             <ChipRow>
               {(
                 [
-                  ['grid', 'Grid'],
+                  ['booth', 'Photobooth'],
+                  ['grid', 'Ghép lưới'],
                   ['poster', 'Poster'],
-                  ['stitch', 'Stitch'],
-                  ['freestyle', 'Freestyle'],
+                  ['stitch', 'Nối dài'],
+                  ['freestyle', 'Tự do'],
                 ] as [Mode, string][]
               ).map(([id, label]) => (
                 <Chip
@@ -349,8 +382,30 @@ export function CollageScreen() {
               ))}
             </ChipRow>
           </Section>
+          {mode === 'booth' && (
+            <Section title="Khung photobooth">
+              <div className="grid gap-2">
+                {BOOTH_TEMPLATES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-pressed={boothId === t.id}
+                    className={`rounded-lg border p-2 text-left ${boothId === t.id ? 'border-accent bg-accent/10' : 'border-border bg-surface-2'}`}
+                    onClick={() => setBoothId(t.id)}
+                    data-testid={`booth-${t.id}`}
+                  >
+                    <div className="text-sm font-semibold">{t.name}</div>
+                    <div className="text-[11px] text-muted">
+                      {t.slots.length} ô · xuất {t.width}×{t.height}px (in được)
+                    </div>
+                  </button>
+                ))}
+              </div>
+              <Hint>Ảnh đặt theo thứ tự bạn thêm. Thiếu ảnh thì ô trống chờ bạn bổ sung.</Hint>
+            </Section>
+          )}
           {(mode === 'grid' || mode === 'poster') && (
-            <Section title="Layout">
+            <Section title="Bố cục">
               <div className="grid grid-cols-4 gap-2">
                 {candidates.map((l) => (
                   <button
@@ -378,28 +433,28 @@ export function CollageScreen() {
                   </button>
                 ))}
               </div>
-              {candidates.length === 0 && <Hint>Add between 1 and 9 photos.</Hint>}
+              {candidates.length === 0 && <Hint>Thêm từ 1 đến 9 ảnh.</Hint>}
             </Section>
           )}
           {mode === 'stitch' && (
-            <Section title="Direction">
+            <Section title="Hướng nối">
               <ChipRow>
                 <Chip active={direction === 'vertical'} onClick={() => setDirection('vertical')}>
-                  Vertical (long screenshot)
+                  Dọc (ảnh dài)
                 </Chip>
                 <Chip
                   active={direction === 'horizontal'}
                   onClick={() => setDirection('horizontal')}
                 >
-                  Horizontal
+                  Ngang
                 </Chip>
               </ChipRow>
             </Section>
           )}
-          {mode !== 'freestyle' && (
+          {mode !== 'freestyle' && mode !== 'booth' && (
             <>
               <Slider
-                label="Gap"
+                label="Khoảng cách"
                 min={0}
                 max={8}
                 value={gap}
@@ -407,7 +462,7 @@ export function CollageScreen() {
                 format={(v) => `${v}%`}
               />
               <Slider
-                label="Corner radius"
+                label="Bo góc"
                 min={0}
                 max={10}
                 value={radius}
@@ -416,7 +471,7 @@ export function CollageScreen() {
               />
             </>
           )}
-          <ColorPicker label="Background" value={background} onChange={setBackground} />
+          <ColorPicker label="Màu nền" value={background} onChange={setBackground} />
         </aside>
       </div>
     </div>

@@ -8,25 +8,15 @@ import { Toasts } from './components/common/Toasts';
 import { BusyOverlay } from './components/common/BusyOverlay';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { SettingsDialog } from './panels/SettingsDialog';
-import { useEmbedBridge } from './embed/bridge';
 
-export interface PhotoEditorProps {
-  /** True when rendered inside `embed.html` (enables the postMessage bridge). */
-  embed?: boolean;
-}
-
-/**
- * The complete editor application. Drop it into any React tree:
- * `<PhotoEditor />` fills its parent (give the parent a height).
- */
-export function PhotoEditor({ embed = false }: PhotoEditorProps) {
+/** Toàn bộ ứng dụng MewoBeauty. */
+export function PhotoEditor() {
   const screen = useEditorStore((s) => s.screen);
   const settingsOpen = useEditorStore((s) => s.settingsOpen);
   const setSettingsOpen = useEditorStore((s) => s.setSettingsOpen);
-  useEmbedBridge(embed);
   useKeyboardShortcuts();
   return (
-    <div className="h-full w-full bg-bg text-text overflow-hidden" data-testid="photoditor-buddy">
+    <div className="h-full w-full bg-bg text-text overflow-hidden" data-testid="mewobeauty">
       <ErrorBoundary>
         {screen === 'home' && <HomeScreen />}
         {screen === 'editor' && <EditorShell />}
@@ -42,7 +32,7 @@ export function PhotoEditor({ embed = false }: PhotoEditorProps) {
   );
 }
 
-/** Ctrl/Cmd+Z undo, Shift+Ctrl/Cmd+Z redo, Delete removes the selected layer, Escape closes the tool. */
+/** Ctrl/Cmd+Z hoàn tác, Shift+Ctrl/Cmd+Z làm lại, Delete xoá lớp, Escape đóng công cụ. */
 function useKeyboardShortcuts(): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
@@ -59,7 +49,7 @@ function useKeyboardShortcuts(): void {
         e.preventDefault();
         if (e.shiftKey) s.redo();
         else s.undo();
-      } else if ((e.key === 'Delete' || e.key === 'Backspace') && s.selectedLayerId) {
+      } else if ((e.key === 'Xoá' || e.key === 'Backspace') && s.selectedLayerId) {
         e.preventDefault();
         s.removeLayer(s.selectedLayerId);
       } else if (e.key === 'Escape') {

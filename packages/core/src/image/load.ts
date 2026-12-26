@@ -11,7 +11,7 @@ export const SUPPORTED_IMAGE_TYPES = [
 ];
 
 /** Largest edge (in pixels) used for on-screen preview. Full resolution is used only for export. */
-export const PREVIEW_MAX_EDGE = 2048;
+export const PREVIEW_MAX_EDGE = 1600;
 
 /** Result of decoding a file: the bitmap plus the original metadata we need later. */
 export interface LoadedImage {
@@ -27,7 +27,7 @@ export interface LoadedImage {
  * are not sideways. Throws a friendly error for unsupported or corrupt files.
  */
 export async function loadImageFromBlob(blob: Blob, fileName = 'image'): Promise<LoadedImage> {
-  if (blob.size === 0) throw new Error('The selected file is empty.');
+  if (blob.size === 0) throw new Error('File bạn chọn đang trống.');
   try {
     const bitmap = await createImageBitmap(blob, { imageOrientation: 'from-image' });
     return {
@@ -38,16 +38,28 @@ export async function loadImageFromBlob(blob: Blob, fileName = 'image'): Promise
       mimeType: blob.type || 'image/png',
     };
   } catch {
+    const heic =
+      /\.(heic|heif)$/i.test(fileName) || blob.type.includes('heic') || blob.type.includes('heif');
     throw new Error(
-      `Could not read "${fileName}". Please use a JPG, PNG, WebP, GIF, BMP or AVIF photo.`,
+      heic
+        ? `Trình duyệt này chưa đọc được ảnh HEIC "${fileName}". Hãy mở bằng Safari, hoặc chuyển ảnh sang JPG/PNG rồi thử lại.`
+        : `Không đọc được "${fileName}". Hãy dùng ảnh JPG, PNG, WebP, GIF, BMP hoặc AVIF.`,
     );
   }
 }
 
 /** Fetches a URL (same-origin or CORS-enabled) and decodes it. Used by the SDK `loadImage(url)` call. */
 export async function loadImageFromUrl(url: string): Promise<LoadedImage> {
-  const response = await fetch(url, { mode: 'cors' });
-  if (!response.ok) throw new Error(`Could not download image (${response.status}).`);
+  const parsed = new URL(url, document.baseURI);
+  if (
+    parsed.origin !== window.location.origin &&
+    !url.startsWith('blob:') &&
+    !url.startsWith('data:')
+  ) {
+    throw new Error('MewoBeauty chỉ mở ảnh trên máy của bạn, không tải ảnh từ trang khác.');
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Không tải được ảnh (${response.status}).`);
   const blob = await response.blob();
   const name = url.split('/').pop()?.split('?')[0] || 'image';
   return loadImageFromBlob(blob, name);

@@ -1,26 +1,25 @@
 import type { ToolId } from './store/types';
 
-/** Tool rail entries in display order. `icon` is a lucide-react icon name resolved in ToolRail. */
+/** Mục thanh công cụ theo thứ tự hiển thị. */
 export interface ToolDefinition {
   id: ToolId;
   label: string;
   icon: string;
-  /** Marks tools that involve an AI model (cloud or on-device). */
-  ai?: 'cloud' | 'local';
 }
 
 export const TOOLS: readonly ToolDefinition[] = [
-  { id: 'adjust', label: 'Adjust', icon: 'SlidersHorizontal' },
-  { id: 'filters', label: 'Filters', icon: 'Aperture' },
-  { id: 'crop', label: 'Crop', icon: 'Crop' },
-  { id: 'beauty', label: 'Beauty', icon: 'Smile', ai: 'local' },
-  { id: 'ai', label: 'AI', icon: 'Sparkles', ai: 'cloud' },
-  { id: 'effects', label: 'Effects', icon: 'Wand2' },
-  { id: 'text', label: 'Text', icon: 'Type' },
-  { id: 'stickers', label: 'Stickers', icon: 'Sticker' },
-  { id: 'frames', label: 'Frames', icon: 'Frame' },
-  { id: 'doodle', label: 'Doodle', icon: 'Brush' },
-  { id: 'mosaic', label: 'Mosaic', icon: 'Grid3x3' },
-  { id: 'watermark', label: 'Watermark', icon: 'Stamp' },
-  { id: 'layers', label: 'Layers', icon: 'Layers' },
+  { id: 'presets', label: 'Preset', icon: 'Sparkles' },
+  { id: 'beauty', label: 'Làm đẹp', icon: 'Smile' },
+  { id: 'body', label: 'Dáng người', icon: 'PersonStanding' },
+  { id: 'filters', label: 'Bộ lọc', icon: 'Aperture' },
+  { id: 'adjust', label: 'Chỉnh màu', icon: 'SlidersHorizontal' },
+  { id: 'crop', label: 'Cắt', icon: 'Cắt' },
+  { id: 'effects', label: 'Hiệu ứng', icon: 'Wand2' },
+  { id: 'text', label: 'Chữ', icon: 'Type' },
+  { id: 'stickers', label: 'Sticker', icon: 'Sticker' },
+  { id: 'frames', label: 'Khung', icon: 'Frame' },
+  { id: 'doodle', label: 'Vẽ', icon: 'Cọ' },
+  { id: 'mosaic', label: 'Che mờ', icon: 'Grid3x3' },
+  { id: 'watermark', label: 'Chữ ký', icon: 'Stamp' },
+  { id: 'layers', label: 'Lớp', icon: 'Lớp' },
 ];

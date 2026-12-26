@@ -36,7 +36,7 @@ export function BatchScreen() {
   const [quality, setQuality] = useState(90);
   const fileRef = useRef<HTMLInputElement>(null);
   const popularFilters = FILTER_CATALOG.filter((f) =>
-    ['Minimal', 'Film', 'Portrait', 'Japanese', 'Cinematic'].includes(f.category),
+    ['Tối giản', 'Film', 'Chân dung', 'Nhật Bản', 'Điện ảnh'].includes(f.category),
   );
 
   const run = async (): Promise<void> => {
@@ -47,7 +47,7 @@ export function BatchScreen() {
       for (let i = 0; i < files.length; i++) {
         const file = files[i]!;
         setBusy({
-          message: `Processing ${i + 1} / ${files.length}: ${file.name}`,
+          message: `Đang xử lý ${i + 1} / ${files.length}: ${file.name}`,
           progress: i / files.length,
         });
         try {
@@ -100,9 +100,9 @@ export function BatchScreen() {
       if (entries.length === 1) {
         downloadBlob(new Blob([entries[0]!.data as BlobPart], { type: format }), entries[0]!.name);
       } else {
-        downloadBlob(createZip(entries), `photoditor-buddy-batch-${entries.length}.zip`);
+        downloadBlob(createZip(entries), `mewobeauty-hang-loat-${entries.length}.zip`);
       }
-      toast(`Done: ${entries.length} photo${entries.length > 1 ? 's' : ''} exported.`, 'success');
+      toast(`Xong: đã xuất ${entries.length} ảnh.`, 'success');
     } finally {
       renderer.dispose();
       setBusy(null);
@@ -113,11 +113,11 @@ export function BatchScreen() {
     <div className="h-full flex flex-col" data-testid="batch">
       <header className="h-12 shrink-0 flex items-center gap-1 px-2 border-b border-border bg-surface">
         <IconButton
-          label="Back"
+          label="Quay lại"
           icon={<ChevronLeft size={20} />}
           onClick={() => setScreen('home')}
         />
-        <h1 className="font-semibold text-sm">Batch edit</h1>
+        <h1 className="font-semibold text-sm">Chỉnh hàng loạt</h1>
       </header>
       <input
         ref={fileRef}
@@ -133,7 +133,7 @@ export function BatchScreen() {
       />
       <div className="flex-1 overflow-y-auto p-4 max-w-2xl w-full mx-auto">
         <Section
-          title="Photos"
+          title="Ảnh"
           right={
             <Button
               size="sm"
@@ -141,14 +141,14 @@ export function BatchScreen() {
               onClick={() => fileRef.current?.click()}
               data-testid="batch-add"
             >
-              Add photos
+              Thêm ảnh
             </Button>
           }
         >
           {files.length === 0 ? (
             <Hint>
-              Choose the photos to process. They are handled one by one on your device and
-              downloaded as a ZIP.
+              Chọn các ảnh cần xử lý. Ảnh được xử lý từng cái ngay trên máy của bạn và tải về dạng
+              ZIP.
             </Hint>
           ) : (
             <ul className="text-xs text-muted flex flex-wrap gap-1">
@@ -161,15 +161,15 @@ export function BatchScreen() {
           )}
           {files.length > 0 && (
             <Button size="sm" variant="ghost" className="mt-1" onClick={() => setFiles([])}>
-              Clear list
+              Xoá danh sách
             </Button>
           )}
         </Section>
-        <Section title="Look to apply">
+        <Section title="Kiểu áp dụng">
           <ChipRow>
             {lookTemplate && (
               <Chip active={useTemplate} onClick={() => setUseTemplate(true)}>
-                Look from my last edit
+                Kiểu từ lần chỉnh trước
               </Chip>
             )}
             <Chip
@@ -179,7 +179,7 @@ export function BatchScreen() {
                 setFilter(null);
               }}
             >
-              No filter (convert/resize only)
+              Không bộ lọc (chỉ đổi định dạng/kích thước)
             </Chip>
             {popularFilters.map((f) => (
               <Chip
@@ -195,11 +195,11 @@ export function BatchScreen() {
             ))}
           </ChipRow>
           <Hint>
-            Tip: edit one photo, open Export → "Batch…" to reuse exactly those sliders and filter
-            here.
+            Mẹo: chỉnh một ảnh, mở Lưu ảnh → "Hàng loạt…" để dùng lại đúng slider và bộ lọc đó ở
+            đây.
           </Hint>
         </Section>
-        <Section title="Output">
+        <Section title="Đầu ra">
           <ChipRow>
             {(
               [
@@ -222,7 +222,7 @@ export function BatchScreen() {
           </ChipRow>
           {format !== 'image/png' && (
             <Slider
-              label="Quality"
+              label="Chất lượng"
               min={40}
               max={100}
               defaultValue={90}
@@ -241,7 +241,7 @@ export function BatchScreen() {
           onClick={() => void run()}
           data-testid="batch-run"
         >
-          Process {files.length || ''} photo{files.length === 1 ? '' : 's'}
+          Xử lý {files.length || ''} ảnh
         </Button>
       </div>
     </div>

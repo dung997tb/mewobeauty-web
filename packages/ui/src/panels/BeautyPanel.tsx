@@ -9,7 +9,6 @@ import {
 } from '@photoditor-buddy/core';
 import { useEditorStore, useSnapshot } from '../store/editorStore';
 import { useInteractionStore, type BeautyMode } from '../store/interactionStore';
-import { AiBadge } from '../components/common/AiBadge';
 import { Button } from '../components/common/Button';
 import { Chip, ChipRow } from '../components/common/Chip';
 import { ColorPicker } from '../components/common/ColorPicker';
@@ -18,11 +17,11 @@ import { Tabs } from '../components/common/Tabs';
 import { PanelHeader, Hint } from '../components/common/Section';
 
 const TABS: { id: BeautyMode; label: string }[] = [
-  { id: 'skin', label: 'Skin' },
-  { id: 'reshape', label: 'Reshape' },
-  { id: 'makeup', label: 'Makeup' },
-  { id: 'liquify', label: 'Liquify' },
-  { id: 'blemish', label: 'Blemish' },
+  { id: 'skin', label: 'Da' },
+  { id: 'reshape', label: 'Nắn mặt' },
+  { id: 'makeup', label: 'Trang điểm' },
+  { id: 'liquify', label: 'Kéo tay' },
+  { id: 'blemish', label: 'Xoá mụn' },
 ];
 
 /**
@@ -61,8 +60,7 @@ export function BeautyPanel() {
   return (
     <div data-testid="beauty-panel">
       <PanelHeader
-        title="Beauty"
-        badge={<AiBadge kind="local" />}
+        title="Làm đẹp"
         right={
           <Button
             size="sm"
@@ -76,14 +74,16 @@ export function BeautyPanel() {
       <Tabs tabs={TABS} value={mode} onChange={setMode} />
       {needsFace && facesStatus === 'loading' && (
         <div className="flex items-center gap-2 text-xs text-muted py-2">
-          <Loader2 size={14} className="animate-spin" /> Finding faces (first time downloads a small
-          model)…
+          <Loader2 size={14} className="animate-spin" /> Đang nhận diện mặt (lần đầu tải model
+          khoảng 4 MB từ chính trang này)…
         </div>
       )}
       {needsFace && (facesStatus === 'none' || facesStatus === 'error') && (
         <div className="text-xs text-muted py-2 flex items-center justify-between gap-2">
           <span>
-            {facesStatus === 'none' ? 'No face detected in this photo.' : 'Face detection failed.'}
+            {facesStatus === 'none'
+              ? 'Không thấy khuôn mặt trong ảnh này. Bạn vẫn chỉnh màu/filter/kéo tay được.'
+              : 'Nhận diện mặt thất bại.'}
           </span>
           <Button
             size="sm"
@@ -98,9 +98,7 @@ export function BeautyPanel() {
         </div>
       )}
       {needsFace && hasFace && (
-        <div className="text-[11px] text-success mb-1">
-          {faces!.length === 1 ? '1 face found' : `${faces!.length} faces found`}
-        </div>
+        <div className="text-[11px] text-success mb-1">{`Đã thấy ${faces!.length} khuôn mặt`}</div>
       )}
 
       {mode === 'skin' && (
@@ -167,7 +165,7 @@ export function BeautyPanel() {
                 }
               />
               <Slider
-                label={`${d.label} strength`}
+                label={`${d.label} — cường độ`}
                 min={0}
                 max={100}
                 value={p.makeup[d.key].opacity}
@@ -191,12 +189,12 @@ export function BeautyPanel() {
           <ChipRow>
             {(['push', 'bulge', 'pinch', 'restore'] as const).map((m) => (
               <Chip key={m} active={i.liquifyMode === m} onClick={() => i.set({ liquifyMode: m })}>
-                {m[0]!.toUpperCase() + m.slice(1)}
+                {{ push: 'Đẩy', bulge: 'Phồng', pinch: 'Thu', restore: 'Khôi phục' }[m]}
               </Chip>
             ))}
           </ChipRow>
           <Slider
-            label="Brush size"
+            label="Cỡ cọ"
             min={2}
             max={30}
             defaultValue={8}
@@ -204,7 +202,7 @@ export function BeautyPanel() {
             onChange={(v) => i.set({ liquifyRadius: v / 100 })}
           />
           <Slider
-            label="Strength"
+            label="Cường độ"
             min={5}
             max={100}
             defaultValue={50}
@@ -238,15 +236,15 @@ export function BeautyPanel() {
             </Button>
           </div>
           <Hint>
-            Drag on the photo: Push moves pixels along your finger, Bulge enlarges, Pinch shrinks,
-            Restore undoes locally. Works on bodies, clothes, anything.
+            Kéo trên ảnh: Đẩy dời điểm ảnh theo tay, Phồng làm to, Thu làm nhỏ, Khôi phục trả lại
+            vùng đó. Dùng được cho dáng, quần áo, mọi thứ.
           </Hint>
         </div>
       )}
       {mode === 'blemish' && (
         <div>
           <Slider
-            label="Spot size"
+            label="Cỡ điểm"
             min={5}
             max={80}
             defaultValue={30}
@@ -254,7 +252,7 @@ export function BeautyPanel() {
             onChange={(v) => i.set({ brushSize: v / 1000 })}
           />
           <Slider
-            label="Strength"
+            label="Cường độ"
             min={0}
             max={100}
             defaultValue={100}
@@ -296,7 +294,7 @@ export function BeautyPanel() {
               Clear
             </Button>
           </div>
-          <Hint>Tap a pimple or spot to smooth it away. No face needed.</Hint>
+          <Hint>Chạm vào mụn/điểm cần xoá để làm mịn tại chỗ. Không cần thấy mặt.</Hint>
         </div>
       )}
     </div>

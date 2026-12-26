@@ -97,7 +97,7 @@ export function defaultAdjustments(): Adjustments {
 export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   {
     key: 'exposure',
-    label: 'Exposure',
+    label: 'Phơi sáng',
     group: 'light',
     min: -100,
     max: 100,
@@ -106,7 +106,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'brightness',
-    label: 'Brightness',
+    label: 'Độ sáng',
     group: 'light',
     min: -100,
     max: 100,
@@ -115,7 +115,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'contrast',
-    label: 'Contrast',
+    label: 'Tương phản',
     group: 'light',
     min: -100,
     max: 100,
@@ -124,7 +124,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'highlights',
-    label: 'Highlights',
+    label: 'Vùng sáng',
     group: 'light',
     min: -100,
     max: 100,
@@ -133,7 +133,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'shadows',
-    label: 'Shadows',
+    label: 'Vùng tối',
     group: 'light',
     min: -100,
     max: 100,
@@ -142,7 +142,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'whites',
-    label: 'Whites',
+    label: 'Điểm trắng',
     group: 'light',
     min: -100,
     max: 100,
@@ -151,7 +151,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'blacks',
-    label: 'Blacks',
+    label: 'Điểm đen',
     group: 'light',
     min: -100,
     max: 100,
@@ -160,7 +160,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'temperature',
-    label: 'Temperature',
+    label: 'Nhiệt độ màu',
     group: 'color',
     min: -100,
     max: 100,
@@ -169,7 +169,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'tint',
-    label: 'Tint',
+    label: 'Ám màu',
     group: 'color',
     min: -100,
     max: 100,
@@ -178,7 +178,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'saturation',
-    label: 'Saturation',
+    label: 'Độ bão hoà',
     group: 'color',
     min: -100,
     max: 100,
@@ -187,7 +187,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'vibrance',
-    label: 'Vibrance',
+    label: 'Tươi màu',
     group: 'color',
     min: -100,
     max: 100,
@@ -196,7 +196,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'hue',
-    label: 'Hue shift',
+    label: 'Dịch tông màu',
     group: 'color',
     min: -100,
     max: 100,
@@ -205,7 +205,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'sharpen',
-    label: 'Sharpen',
+    label: 'Làm nét',
     group: 'detail',
     min: 0,
     max: 100,
@@ -214,7 +214,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'clarity',
-    label: 'Clarity',
+    label: 'Rõ nét',
     group: 'detail',
     min: -100,
     max: 100,
@@ -223,7 +223,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'structure',
-    label: 'Structure',
+    label: 'Chi tiết',
     group: 'detail',
     min: -100,
     max: 100,
@@ -232,7 +232,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'dehaze',
-    label: 'Dehaze',
+    label: 'Khử sương',
     group: 'detail',
     min: -100,
     max: 100,
@@ -241,7 +241,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'denoise',
-    label: 'Denoise',
+    label: 'Khử nhiễu',
     group: 'detail',
     min: 0,
     max: 100,
@@ -250,7 +250,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'grain',
-    label: 'Grain',
+    label: 'Hạt phim',
     group: 'effects',
     min: 0,
     max: 100,
@@ -259,7 +259,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'grainSize',
-    label: 'Grain size',
+    label: 'Cỡ hạt',
     group: 'effects',
     min: 0,
     max: 100,
@@ -268,7 +268,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'fade',
-    label: 'Fade',
+    label: 'Phai màu',
     group: 'effects',
     min: 0,
     max: 100,
@@ -277,7 +277,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'vignette',
-    label: 'Vignette',
+    label: 'Viền tối',
     group: 'effects',
     min: -100,
     max: 100,
@@ -286,7 +286,7 @@ export const ADJUSTMENT_DEFINITIONS: readonly AdjustmentDefinition[] = [
   },
   {
     key: 'vignetteFeather',
-    label: 'Vignette feather',
+    label: 'Mềm viền tối',
     group: 'effects',
     min: 0,
     max: 100,

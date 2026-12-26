@@ -3,17 +3,24 @@ import {
   History,
   bitmapToCanvas,
   defaultAdjustments,
+  defaultBodySettings,
   defaultPortraitSettings,
-  fitWithin,
-  loadImageFromBlob,
-  loadImageFromUrl,
-  makePreviewCanvas,
-  PREVIEW_MAX_EDGE,
+  deleteDraft,
   detectFaces,
+  detectPersonMask,
+  detectPose,
+  fitWithin,
+  hasSeenGuide,
+  loadDraft,
+  loadImageFromBlob,
+  makePreviewCanvas,
+  markGuideSeen,
+  parseEditState,
+  saveDraft,
+  serializeEditState,
+  PREVIEW_MAX_EDGE,
   type OverlayLayer,
 } from '@photoditor-buddy/core';
-import { defaultAiSettings, KeyVault, type AiSettings } from '@photoditor-buddy/ai';
-import type { EmbedConfig } from '@photoditor-buddy/sdk';
 import type {
   BusyState,
   EditSnapshot,
@@ -24,52 +31,25 @@ import type {
   Toast,
 } from './types';
 
-const AI_SETTINGS_KEY = 'photoditor-buddy:ai-settings';
 const HISTORY_DEPTH = 40;
 
-/** Shared key vault instance (keys live in localStorage, see `KeyVault`). */
-export const keyVault = new KeyVault();
-
-function loadAiSettings(): AiSettings {
-  try {
-    const raw = localStorage.getItem(AI_SETTINGS_KEY);
-    return raw
-      ? { ...defaultAiSettings(), ...(JSON.parse(raw) as Partial<AiSettings>) }
-      : defaultAiSettings();
-  } catch {
-    return defaultAiSettings();
-  }
-}
-
-/** Actions available on the store. */
+/** Actions của store. */
 export interface EditorActions {
   openFile(file: Blob, fileName?: string): Promise<void>;
-  openUrl(url: string, fileName?: string): Promise<void>;
   openCanvas(canvas: HTMLCanvasElement, fileName: string, mimeType?: string): void;
+  /** Khôi phục bản nháp lần trước (ảnh + trạng thái chỉnh) từ IndexedDB. */
+  restoreDraft(): Promise<boolean>;
+  /** Xoá bản nháp đã lưu. */
+  clearDraft(): Promise<void>;
   goHome(): void;
   setScreen(screen: Screen): void;
   setTool(tool: ToolId | null): void;
-  /** Applies a change without an undo step (live slider drags). */
   updateLive(patch: Partial<EditSnapshot>): void;
-  /** Applies a change and records an undo step (uses the pre-drag state as the undo point). */
   commit(patch: Partial<EditSnapshot>): void;
-  /** Replaces the image itself (crop, AI result). Records an undo step. `resetLook` clears sliders/filters that are now baked in. */
   commitSource(
     full: HTMLCanvasElement,
     options?: { keepOverlays?: boolean; fileName?: string; resetLook?: boolean; mimeType?: string },
   ): void;
-  /** Called by the embed bridge so exports go to the host page instead of a download. Returns true when handled. */
-  setExportHandler(
-    handler:
-      | ((result: {
-          blob: Blob;
-          fileName: string;
-          width: number;
-          height: number;
-        }) => Promise<boolean> | boolean)
-      | null,
-  ): void;
-  /** Remembers the current look (sliders, filter, effect) so Batch can apply it to other photos. */
   saveLookTemplate(): void;
   undo(): void;
   redo(): void;
@@ -83,10 +63,11 @@ export interface EditorActions {
   setBusy(busy: BusyState | null): void;
   toast(message: string, kind?: Toast['kind']): void;
   dismissToast(id: number): void;
-  setAiSettings(patch: Partial<AiSettings>): void;
   setSettingsOpen(open: boolean): void;
-  setEmbed(config: EmbedConfig | null): void;
+  setGuidedStep(step: number | null): void;
+  setGuidedGate(open: boolean): void;
   ensureFaces(): Promise<void>;
+  ensurePose(): Promise<void>;
 }
 
 export type EditorStore = EditorData & EditorActions;
@@ -94,8 +75,9 @@ export type EditorStore = EditorData & EditorActions;
 let history = new History<EditSnapshot | null>(null, HISTORY_DEPTH);
 let pendingBase: EditSnapshot | null | undefined;
 let toastCounter = 0;
+let draftTimer: ReturnType<typeof setTimeout> | null = null;
 
-/** Builds a fresh snapshot for a new image. */
+/** Snapshot mới cho ảnh vừa mở. */
 function freshSnapshot(source: SourceImage): EditSnapshot {
   return {
     source,
@@ -104,13 +86,32 @@ function freshSnapshot(source: SourceImage): EditSnapshot {
     effect: null,
     overlays: [],
     portrait: defaultPortraitSettings(),
+    body: defaultBodySettings(),
     userLut: null,
   };
 }
 
-/** Creates the full + preview canvases for an image source. */
 function makeSource(full: HTMLCanvasElement, fileName: string, mimeType: string): SourceImage {
   return { full, preview: makePreviewCanvas(full, PREVIEW_MAX_EDGE), fileName, mimeType };
+}
+
+/** Lưu nháp (debounce 800ms): ảnh gốc dạng Blob + trạng thái chỉnh JSON. Lỗi lưu thì im lặng. */
+function scheduleDraftSave(snapshot: EditSnapshot): void {
+  if (draftTimer) clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    const { source, userLut: _lut, ...state } = snapshot;
+    source.full.toBlob((blob) => {
+      if (!blob) return;
+      void saveDraft({
+        id: 'latest',
+        savedAt: Date.now(),
+        fileName: source.fileName,
+        mimeType: 'image/png',
+        imageBlob: blob,
+        stateJson: serializeEditState(state),
+      }).catch(() => undefined);
+    }, 'image/png');
+  }, 800);
 }
 
 export const useEditorStore = create<EditorStore>((set, get) => ({
@@ -122,52 +123,39 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   selectedLayerId: null,
   faces: null,
   facesStatus: 'idle',
+  pose: null,
+  poseStatus: 'idle',
+  personMask: null,
   compare: false,
   busy: null,
   toasts: [],
-  aiSettings: loadAiSettings(),
-  embed: null,
   settingsOpen: false,
-  exportHandler: null,
+  guidedStep: null,
+  guidedGate: false,
   lookTemplate: null,
 
   async openFile(file, fileName) {
-    const name = fileName ?? (file instanceof File ? file.name : 'image');
-    set({ busy: { message: 'Opening photo…' } });
+    const name = fileName ?? (file instanceof File ? file.name : 'anh');
+    set({ busy: { message: 'Đang mở ảnh…' } });
     try {
       const loaded = await loadImageFromBlob(file, name);
       const full = bitmapToCanvas(loaded.bitmap);
       loaded.bitmap.close();
       get().openCanvas(full, loaded.fileName, loaded.mimeType);
     } catch (error) {
-      get().toast(error instanceof Error ? error.message : 'Could not open the photo.', 'error');
-    } finally {
-      set({ busy: null });
-    }
-  },
-
-  async openUrl(url, fileName) {
-    set({ busy: { message: 'Downloading photo…' } });
-    try {
-      const loaded = await loadImageFromUrl(url);
-      const full = bitmapToCanvas(loaded.bitmap);
-      loaded.bitmap.close();
-      get().openCanvas(full, fileName ?? loaded.fileName, loaded.mimeType);
-    } catch (error) {
-      get().toast(error instanceof Error ? error.message : 'Could not open the photo.', 'error');
+      get().toast(error instanceof Error ? error.message : 'Không mở được ảnh.', 'error');
     } finally {
       set({ busy: null });
     }
   },
 
   openCanvas(canvas, fileName, mimeType = 'image/png') {
-    // Guard against images too large for the GPU: cap the full-resolution copy at 8192px.
     const limit = 8192;
     let full = canvas;
     if (Math.max(canvas.width, canvas.height) > limit) {
       const size = fitWithin(canvas.width, canvas.height, limit);
       full = bitmapToCanvas(canvas, size.width, size.height);
-      get().toast(`Very large photo scaled to ${size.width}×${size.height} for editing.`, 'info');
+      get().toast(`Ảnh rất lớn đã thu về ${size.width}×${size.height} để chỉnh cho mượt.`, 'info');
     }
     const snapshot = freshSnapshot(makeSource(full, fileName, mimeType));
     history = new History<EditSnapshot | null>(snapshot, HISTORY_DEPTH);
@@ -179,10 +167,48 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       selectedLayerId: null,
       faces: null,
       facesStatus: 'idle',
+      pose: null,
+      poseStatus: 'idle',
+      personMask: null,
       canUndo: false,
       canRedo: false,
       compare: false,
+      guidedStep: null,
+      guidedGate: !hasSeenGuide(),
     });
+    scheduleDraftSave(snapshot);
+  },
+
+  async restoreDraft() {
+    try {
+      const draft = await loadDraft();
+      if (!draft) return false;
+      const loaded = await loadImageFromBlob(draft.imageBlob, draft.fileName);
+      const full = bitmapToCanvas(loaded.bitmap);
+      loaded.bitmap.close();
+      get().openCanvas(full, draft.fileName, draft.mimeType);
+      const state = parseEditState(draft.stateJson) as Partial<EditSnapshot> | null;
+      if (state && get().snapshot) {
+        const { source: _s, ...rest } = state;
+        const next: EditSnapshot = {
+          ...get().snapshot!,
+          ...rest,
+          body: { ...defaultBodySettings(), ...(rest.body ?? {}) },
+          userLut: null,
+        };
+        history = new History<EditSnapshot | null>(next, HISTORY_DEPTH);
+        set({ snapshot: next, guidedGate: false });
+      }
+      get().toast('Đã khôi phục ảnh đang chỉnh lần trước.', 'success');
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  async clearDraft() {
+    await deleteDraft().catch(() => undefined);
+    get().toast('Đã xoá bản nháp đã lưu.', 'success');
   },
 
   goHome() {
@@ -195,8 +221,13 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       selectedLayerId: null,
       faces: null,
       facesStatus: 'idle',
+      pose: null,
+      poseStatus: 'idle',
+      personMask: null,
       canUndo: false,
       canRedo: false,
+      guidedStep: null,
+      guidedGate: false,
     });
   },
 
@@ -230,6 +261,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     history.push(next);
     pendingBase = undefined;
     set({ snapshot: next, canUndo: history.canUndo, canRedo: history.canRedo });
+    scheduleDraftSave(next);
   },
 
   commitSource(full, options) {
@@ -250,6 +282,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
             filter: null,
             effect: null,
             portrait: defaultPortraitSettings(),
+            body: defaultBodySettings(),
           }
         : {}),
     };
@@ -262,7 +295,23 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       canRedo: history.canRedo,
       faces: null,
       facesStatus: 'idle',
+      pose: null,
+      poseStatus: 'idle',
+      personMask: null,
       selectedLayerId: null,
+    });
+    scheduleDraftSave(next);
+  },
+
+  saveLookTemplate() {
+    const present = history.present;
+    if (!present) return;
+    set({
+      lookTemplate: {
+        adjustments: present.adjustments,
+        filter: present.filter,
+        effect: present.effect,
+      },
     });
   },
 
@@ -276,8 +325,17 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       snapshot: next,
       canUndo: history.canUndo,
       canRedo: history.canRedo,
-      ...(sourceChanged ? { faces: null, facesStatus: 'idle' as const } : {}),
+      ...(sourceChanged
+        ? {
+            faces: null,
+            facesStatus: 'idle' as const,
+            pose: null,
+            poseStatus: 'idle' as const,
+            personMask: null,
+          }
+        : {}),
     });
+    if (next) scheduleDraftSave(next);
   },
 
   redo() {
@@ -290,19 +348,28 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       snapshot: next,
       canUndo: history.canUndo,
       canRedo: history.canRedo,
-      ...(sourceChanged ? { faces: null, facesStatus: 'idle' as const } : {}),
+      ...(sourceChanged
+        ? {
+            faces: null,
+            facesStatus: 'idle' as const,
+            pose: null,
+            poseStatus: 'idle' as const,
+            personMask: null,
+          }
+        : {}),
     });
+    if (next) scheduleDraftSave(next);
   },
 
   resetEdits() {
-    const present = history.present;
-    if (!present) return;
+    if (!history.present) return;
     get().commit({
       adjustments: defaultAdjustments(),
       filter: null,
       effect: null,
       overlays: [],
       portrait: defaultPortraitSettings(),
+      body: defaultBodySettings(),
     });
   },
 
@@ -364,38 +431,18 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     set({ toasts: get().toasts.filter((t) => t.id !== id) });
   },
 
-  setAiSettings(patch) {
-    const aiSettings = { ...get().aiSettings, ...patch };
-    try {
-      localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify(aiSettings));
-    } catch {
-      // ignore storage errors (private mode)
-    }
-    set({ aiSettings });
-  },
-
   setSettingsOpen(open) {
     set({ settingsOpen: open });
   },
 
-  setEmbed(config) {
-    set({ embed: config });
+  setGuidedStep(step) {
+    set({ guidedStep: step });
+    if (step !== null) markGuideSeen();
   },
 
-  setExportHandler(handler) {
-    set({ exportHandler: handler });
-  },
-
-  saveLookTemplate() {
-    const present = history.present;
-    if (!present) return;
-    set({
-      lookTemplate: {
-        adjustments: present.adjustments,
-        filter: present.filter,
-        effect: present.effect,
-      },
-    });
+  setGuidedGate(open) {
+    set({ guidedGate: open });
+    if (!open) markGuideSeen();
   },
 
   async ensureFaces() {
@@ -408,19 +455,41 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       set({ faces, facesStatus: faces.length > 0 ? 'ready' : 'none' });
       if (faces.length === 0)
         get().toast(
-          'No face found in this photo. Skin and reshape tools need a visible face; Liquify still works.',
+          'Không thấy khuôn mặt trong ảnh này. Da/trang điểm/nắn mặt cần mặt rõ; bạn vẫn chỉnh màu, filter và kéo tay (liquify) được.',
           'info',
         );
     } catch (error) {
       set({ faces: null, facesStatus: 'error' });
-      get().toast(error instanceof Error ? error.message : 'Face detection failed.', 'error');
+      get().toast(error instanceof Error ? error.message : 'Nhận diện mặt thất bại.', 'error');
+    }
+  },
+
+  async ensurePose() {
+    const { snapshot, poseStatus } = get();
+    if (!snapshot || poseStatus === 'loading' || poseStatus === 'ready' || poseStatus === 'none')
+      return;
+    set({ poseStatus: 'loading' });
+    try {
+      const [pose, mask] = await Promise.all([
+        detectPose(snapshot.source.preview),
+        detectPersonMask(snapshot.source.preview).catch(() => null),
+      ]);
+      set({ pose, personMask: mask, poseStatus: pose ? 'ready' : 'none' });
+      if (!pose)
+        get().toast(
+          'Không thấy dáng người rõ trong ảnh này. Kéo chân/thon người cần ảnh thấy thân người; bạn vẫn dùng cọ kéo tay ở mục Làm đẹp.',
+          'info',
+        );
+    } catch (error) {
+      set({ pose: null, poseStatus: 'error' });
+      get().toast(error instanceof Error ? error.message : 'Nhận diện dáng thất bại.', 'error');
     }
   },
 }));
 
-/** Convenience selector: the current snapshot or throws (used inside editor-only components). */
+/** Selector tiện ích: snapshot hiện tại hoặc ném lỗi (dùng trong editor). */
 export function useSnapshot(): EditSnapshot {
   const snapshot = useEditorStore((s) => s.snapshot);
-  if (!snapshot) throw new Error('No image is open.');
+  if (!snapshot) throw new Error('Chưa mở ảnh nào.');
   return snapshot;
 }

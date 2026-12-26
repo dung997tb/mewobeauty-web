@@ -8,15 +8,11 @@ export default defineConfig({
       '@photoditor-buddy/core': fileURLToPath(
         new URL('./packages/core/src/index.ts', import.meta.url),
       ),
-      '@photoditor-buddy/ai': fileURLToPath(new URL('./packages/ai/src/index.ts', import.meta.url)),
       '@photoditor-buddy/ui': fileURLToPath(new URL('./packages/ui/src/index.ts', import.meta.url)),
-      '@photoditor-buddy/sdk': fileURLToPath(
-        new URL('./packages/sdk/src/index.ts', import.meta.url),
-      ),
     },
   },
   test: {
-    include: ['packages/**/*.test.ts', 'packages/**/*.test.tsx', 'server/**/*.test.ts'],
+    include: ['packages/**/*.test.ts', 'packages/**/*.test.tsx'],
     environment: 'jsdom',
     globals: false,
   },

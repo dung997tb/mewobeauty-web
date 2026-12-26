@@ -3,26 +3,26 @@ import type { AdjustmentPreset } from '../adjustments/merge';
 /** Category names shown as tabs in the Filters panel. Order here is the order in the UI. */
 export type FilterCategory =
   | 'Film'
-  | 'Vintage'
-  | 'Black & White'
-  | 'Japanese'
-  | 'Korean'
-  | 'Cinematic'
-  | 'Sunset'
-  | 'Pearl'
-  | 'Portrait'
-  | 'Food'
-  | 'Landscape'
-  | 'Street'
+  | 'Cổ điển'
+  | 'Đen trắng'
+  | 'Nhật Bản'
+  | 'Hàn Quốc'
+  | 'Điện ảnh'
+  | 'Hoàng hôn'
+  | 'Ngọc trai'
+  | 'Chân dung'
+  | 'Ẩm thực'
+  | 'Phong cảnh'
+  | 'Đường phố'
   | 'Neon'
   | 'Pastel'
-  | 'Mood'
-  | 'Cross Process'
+  | 'Tâm trạng'
+  | 'Tráng chéo'
   | 'Duotone'
-  | 'Seasons'
-  | 'Travel'
-  | 'Retro Digital'
-  | 'Minimal';
+  | 'Bốn mùa'
+  | 'Du lịch'
+  | 'Máy ảnh cũ'
+  | 'Tối giản';
 
 /** Recipe for a generated 3D LUT that a preset can carry in addition to slider values. */
 export type LutRecipe =

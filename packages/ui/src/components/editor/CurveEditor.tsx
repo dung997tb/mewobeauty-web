@@ -12,7 +12,7 @@ interface CurveEditorProps {
  * Tone-curve editor: drag points, tap the line to add one, double-tap a point to remove it.
  * Endpoints can only move vertically.
  */
-export function CurveEditor({ points, onChange, onCommit, color = '#ffb454' }: CurveEditorProps) {
+export function CurveEditor({ points, onChange, onCommit, color = '#f472b6' }: CurveEditorProps) {
   const ref = useRef<SVGSVGElement>(null);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const size = 200;

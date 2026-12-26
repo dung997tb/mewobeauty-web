@@ -6,6 +6,8 @@ export async function openSample(page: Page): Promise<void> {
   await page.getByTestId('open-sample').click();
   await expect(page.getByTestId('editor')).toBeVisible({ timeout: 20000 });
   await expect(page.getByTestId('preview-canvas')).toBeVisible();
+  const selfEdit = page.getByRole('button', { name: 'Tự chỉnh' });
+  if (await selfEdit.isVisible().catch(() => false)) await selfEdit.click();
   // Give the first WebGL frame time to render.
   await page.waitForTimeout(300);
 }
@@ -69,7 +71,7 @@ export async function regionLuminance(
 /** Reads a slice of the editor store state. */
 export async function storeState<T>(page: Page, pick: string): Promise<T> {
   return page.evaluate((expression) => {
-    const store = (window as unknown as { __pb: { store: { getState: () => unknown } } }).__pb
+    const store = (window as unknown as { __mb: { store: { getState: () => unknown } } }).__mb
       .store;
     const state = store.getState() as Record<string, unknown>;
     // Simple dotted path resolver to keep tests readable, e.g. "snapshot.overlays.length".

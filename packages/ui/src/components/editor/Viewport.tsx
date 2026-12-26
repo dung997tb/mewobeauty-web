@@ -50,6 +50,29 @@ export function Viewport() {
     layerRef?: OverlayLayer;
   } | null>(null);
   const measureCtx = useMemo(() => document.createElement('canvas').getContext('2d')!, []);
+  const lite = useMemo(() => {
+    try {
+      return !document.createElement('canvas').getContext('webgl2');
+    } catch {
+      return true;
+    }
+  }, []);
+  const liteRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (!lite || !snapshot || !liteRef.current) return;
+    const canvas = liteRef.current;
+    canvas.width = Math.min(1280, snapshot.source.preview.width);
+    canvas.height = Math.round(
+      (canvas.width / snapshot.source.preview.width) * snapshot.source.preview.height,
+    );
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const a = snapshot.adjustments;
+    ctx.filter = compare
+      ? 'none'
+      : `brightness(${1 + a.brightness / 200}) contrast(${1 + a.contrast / 200}) saturate(${1 + a.saturation / 100})`;
+    ctx.drawImage(snapshot.source.preview, 0, 0, canvas.width, canvas.height);
+  }, [lite, snapshot, compare]);
 
   const preview = snapshot?.source.preview;
   const imageWidth = preview?.width ?? 1;
@@ -88,19 +111,12 @@ export function Viewport() {
         ctx.save();
         ctx.translate(selected.x * imageWidth, selected.y * imageHeight);
         ctx.rotate((selected.rotation * Math.PI) / 180);
-        ctx.strokeStyle = '#ffb454';
+        ctx.strokeStyle = '#f472b6';
         ctx.lineWidth = Math.max(1, imageWidth / 600);
         ctx.setLineDash([imageWidth / 100, imageWidth / 150]);
         ctx.strokeRect(-bounds.width / 2, -bounds.height / 2, bounds.width, bounds.height);
         ctx.restore();
       }
-    }
-    // AI mask preview.
-    if (activeTool === 'ai' && interaction.aiMask) {
-      ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.drawImage(interaction.aiMask, 0, 0, imageWidth, imageHeight);
-      ctx.restore();
     }
     // Blemish spots.
     if (activeTool === 'beauty' && interaction.beautyMode === 'blemish') {
@@ -126,8 +142,6 @@ export function Viewport() {
     imageHeight,
     measureCtx,
     compare,
-    interaction.aiMask,
-    interaction.aiMaskVersion,
     interaction.beautyMode,
   ]);
 
@@ -141,7 +155,7 @@ export function Viewport() {
     [left, top, scale],
   );
 
-  const paintMode = getPaintMode(activeTool, interaction.beautyMode, interaction.aiMaskPainting);
+  const paintMode = getPaintMode(activeTool, interaction.beautyMode);
 
   const onPointerDown = (e: React.PointerEvent): void => {
     if (!snapshot || activeTool === 'crop') return;
@@ -235,11 +249,6 @@ export function Viewport() {
       commit({ portrait: { ...snapshot.portrait, blemishSpots: spots } });
       return;
     }
-    if (paintMode === 'ai-mask') {
-      gestureRef.current = { kind: 'ai-mask', stroke: [norm] };
-      paintMask([norm]);
-      return;
-    }
     if (paintMode === 'effect-center') {
       if (snapshot.effect)
         commit({
@@ -320,10 +329,6 @@ export function Viewport() {
       });
       return;
     }
-    if (g.kind === 'ai-mask' && g.stroke) {
-      g.stroke.push(norm);
-      paintMask(g.stroke.slice(-2));
-    }
   };
 
   const onPointerUp = (e: React.PointerEvent): void => {
@@ -343,8 +348,6 @@ export function Viewport() {
       appendStroke(g.kind, g.stroke, false);
     } else if (g.kind === 'liquify' && g.stroke) {
       commit({ portrait: { ...snapshot.portrait } });
-    } else if (g.kind === 'ai-mask') {
-      interaction.bumpMask();
     }
     gestureRef.current = null;
   };
@@ -394,41 +397,6 @@ export function Viewport() {
     };
   }
 
-  /** Paints brush dabs into the AI mask canvas (created lazily at preview size). */
-  function paintMask(points: NormPoint[]): void {
-    if (!snapshot) return;
-    let mask = interaction.aiMask;
-    if (!mask || mask.width !== imageWidth || mask.height !== imageHeight) {
-      mask = document.createElement('canvas');
-      mask.width = imageWidth;
-      mask.height = imageHeight;
-      interaction.set({ aiMask: mask });
-    }
-    const ctx = mask.getContext('2d')!;
-    ctx.strokeStyle = '#ff2d7a';
-    ctx.fillStyle = '#ff2d7a';
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = interaction.brushSize * imageWidth;
-    if (points.length === 1) {
-      ctx.beginPath();
-      ctx.arc(
-        points[0]!.x * imageWidth,
-        points[0]!.y * imageHeight,
-        (interaction.brushSize * imageWidth) / 2,
-        0,
-        Math.PI * 2,
-      );
-      ctx.fill();
-    } else {
-      ctx.beginPath();
-      ctx.moveTo(points[0]!.x * imageWidth, points[0]!.y * imageHeight);
-      for (const pt of points.slice(1)) ctx.lineTo(pt.x * imageWidth, pt.y * imageHeight);
-      ctx.stroke();
-    }
-    interaction.bumpMask();
-  }
-
   const onWheel = (e: React.WheelEvent): void => {
     if (!snapshot || activeTool === 'crop') return;
     const factor = e.deltaY < 0 ? 1.1 : 0.9;
@@ -454,11 +422,19 @@ export function Viewport() {
       {snapshot && (
         <div className="absolute" style={{ left, top, width: displayWidth, height: displayHeight }}>
           <div className="absolute inset-0 checkerboard rounded-sm" />
-          <canvas
-            ref={glRef}
-            className="absolute inset-0 w-full h-full"
-            data-testid="preview-canvas"
-          />
+          {lite ? (
+            <canvas
+              ref={liteRef}
+              className="absolute inset-0 w-full h-full"
+              data-testid="preview-canvas"
+            />
+          ) : (
+            <canvas
+              ref={glRef}
+              className="absolute inset-0 w-full h-full"
+              data-testid="preview-canvas"
+            />
+          )}
           <canvas
             ref={overlayRef}
             className="absolute inset-0 w-full h-full pointer-events-none"
@@ -479,9 +455,14 @@ export function Viewport() {
           data-testid="interaction-layer"
         />
       )}
+      {lite && snapshot && (
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 text-white text-xs px-3 py-1 rounded-full">
+          Chế độ nhẹ: trình duyệt không có WebGL2, chỉ chỉnh sáng/màu cơ bản
+        </div>
+      )}
       {compare && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-black/70 text-xs px-3 py-1 rounded-full">
-          Original
+          Ảnh gốc
         </div>
       )}
     </div>
@@ -489,17 +470,9 @@ export function Viewport() {
 }
 
 type PaintMode =
-  | 'layer'
-  | 'doodle'
-  | 'mosaic'
-  | 'liquify'
-  | 'blemish'
-  | 'ai-mask'
-  | 'effect-center'
-  | 'pan'
-  | null;
+  'layer' | 'doodle' | 'mosaic' | 'liquify' | 'blemish' | 'effect-center' | 'pan' | null;
 
-function getPaintMode(tool: string | null, beautyMode: string, aiMaskPainting: boolean): PaintMode {
+function getPaintMode(tool: string | null, beautyMode: string): PaintMode {
   switch (tool) {
     case 'text':
     case 'stickers':
@@ -511,8 +484,6 @@ function getPaintMode(tool: string | null, beautyMode: string, aiMaskPainting: b
       return 'mosaic';
     case 'beauty':
       return beautyMode === 'liquify' ? 'liquify' : beautyMode === 'blemish' ? 'blemish' : 'pan';
-    case 'ai':
-      return aiMaskPainting ? 'ai-mask' : 'pan';
     case 'effects':
       return 'effect-center';
     default:

@@ -41,14 +41,14 @@ export function StickersPanel() {
       loaded.bitmap.close();
       addLayer(createImageSticker(canvas));
     } catch (error) {
-      toast(error instanceof Error ? error.message : 'Could not load sticker.', 'error');
+      toast(error instanceof Error ? error.message : 'Không tải được sticker.', 'error');
     }
   };
 
   return (
     <div data-testid="stickers-panel">
       <PanelHeader
-        title="Stickers"
+        title="Sticker"
         right={
           <Button size="sm" icon={<Upload size={14} />} onClick={() => fileRef.current?.click()}>
             Image
@@ -76,7 +76,7 @@ export function StickersPanel() {
             type="button"
             className="h-12 rounded-lg hover:bg-surface-3 text-2xl flex items-center justify-center"
             onClick={() => addLayer(createEmojiSticker(emoji))}
-            aria-label={`Add sticker ${emoji}`}
+            aria-label={`Thêm sticker ${emoji}`}
           >
             <span className={emoji.length > 4 ? 'text-xs' : ''}>{emoji}</span>
           </button>
@@ -85,9 +85,9 @@ export function StickersPanel() {
       {layer ? (
         <div className="mt-2">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs text-muted">Selected sticker</span>
+            <span className="text-xs text-muted">Sticker đang chọn</span>
             <IconButton
-              label="Flip"
+              label="Lật"
               size="sm"
               icon={<FlipHorizontal2 size={14} />}
               active={layer.flipHorizontal}

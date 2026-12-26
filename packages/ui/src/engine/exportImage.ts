@@ -6,6 +6,8 @@ import {
   bitmapToCanvas,
   type ExportFormat,
   type FaceLandmarks,
+  type PersonMask,
+  type PoseLandmarks,
 } from '@photoditor-buddy/core';
 import type { EditSnapshot } from '../store/types';
 import { resolveRenderState } from './resolveRenderState';
@@ -26,6 +28,8 @@ export function renderFinal(
   snapshot: EditSnapshot,
   faces: FaceLandmarks[] | null,
   options: FinalRenderOptions = {},
+  pose: PoseLandmarks | null = null,
+  personMask: PersonMask | null = null,
 ): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   const renderer = new Renderer(canvas);
@@ -37,7 +41,7 @@ export function renderFinal(
       source = bitmapToCanvas(source, size.width, size.height);
     }
     renderer.setSource(source);
-    renderer.render(resolveRenderState(snapshot, faces));
+    renderer.render(resolveRenderState(snapshot, faces, pose, personMask));
     const rendered = renderer.snapshot();
     return options.withoutOverlays ? rendered : compositeOverlays(rendered, snapshot.overlays);
   } finally {
@@ -50,12 +54,14 @@ export function renderPreviewComposite(
   snapshot: EditSnapshot,
   faces: FaceLandmarks[] | null,
   withoutOverlays = false,
+  pose: PoseLandmarks | null = null,
+  personMask: PersonMask | null = null,
 ): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   const renderer = new Renderer(canvas);
   try {
     renderer.setSource(snapshot.source.preview);
-    renderer.render(resolveRenderState(snapshot, faces));
+    renderer.render(resolveRenderState(snapshot, faces, pose, personMask));
     const rendered = renderer.snapshot();
     return withoutOverlays ? rendered : compositeOverlays(rendered, snapshot.overlays);
   } finally {
@@ -76,10 +82,16 @@ export async function exportSnapshot(
   snapshot: EditSnapshot,
   faces: FaceLandmarks[] | null,
   settings: ExportSettings,
+  pose: PoseLandmarks | null = null,
+  personMask: PersonMask | null = null,
 ): Promise<{ blob: Blob; width: number; height: number }> {
-  const canvas = renderFinal(snapshot, faces, {
-    maxEdge: settings.maxEdge === 'original' ? undefined : settings.maxEdge,
-  });
+  const canvas = renderFinal(
+    snapshot,
+    faces,
+    { maxEdge: settings.maxEdge === 'original' ? undefined : settings.maxEdge },
+    pose,
+    personMask,
+  );
   const blob = await canvasToBlob(canvas, { format: settings.format, quality: settings.quality });
   return { blob, width: canvas.width, height: canvas.height };
 }

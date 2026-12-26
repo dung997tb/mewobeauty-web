@@ -10,3 +10,15 @@ test-results/
 .env.*
 !.env.example
 .scratch/
+
+# Large model weights are never committed. The only exception is the
+# small self-hosted MediaPipe models in apps/web/public/models/, which
+# ARE committed and served from the same origin as the site.
+*.onnx
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.task
+!apps/web/public/models/*.task
+!apps/web/public/models/**/*.task

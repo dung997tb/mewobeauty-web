@@ -21,7 +21,7 @@ export function EffectsPanel() {
   return (
     <div data-testid="effects-panel">
       <PanelHeader
-        title="Effects"
+        title="Hiệu ứng"
         right={
           effect && (
             <Button size="sm" variant="ghost" onClick={() => commit({ effect: null })}>
@@ -59,10 +59,10 @@ export function EffectsPanel() {
                   onClick={() => commit({ effect: { ...effect, shape } })}
                 >
                   {shape === 'whole'
-                    ? 'Whole photo'
+                    ? 'Toàn ảnh'
                     : shape === 'radial'
-                      ? 'Circle focus'
-                      : 'Tilt-shift band'}
+                      ? 'Vòng lấy nét'
+                      : 'Dải mờ nghiêng'}
                 </Chip>
               ))}
             </ChipRow>
@@ -89,7 +89,7 @@ export function EffectsPanel() {
           )}
           {def.id === 'blur' && effect.shape === 'linear' && (
             <Slider
-              label="Angle"
+              label="Góc"
               min={-90}
               max={90}
               value={effect.angle}
@@ -98,7 +98,7 @@ export function EffectsPanel() {
               onCommit={(v) => commit({ effect: { ...effect, angle: v } })}
             />
           )}
-          {def.hasCenter && <Hint>Tap the photo to move the focus point.</Hint>}
+          {def.hasCenter && <Hint>Chạm vào ảnh để dời điểm lấy nét.</Hint>}
         </Section>
       )}
     </div>

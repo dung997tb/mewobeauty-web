@@ -6,7 +6,7 @@ test.describe('adjust, filters, effects', () => {
     await openSample(page);
     const before = await previewStats(page);
     await page.getByTestId('tool-adjust').click();
-    await setSlider(page, 'Exposure', 60);
+    await setSlider(page, 'Phơi sáng', 60);
     const after = await previewStats(page);
     expect(after.mean).toBeGreaterThan(before.mean + 5);
     expect(await storeState<number>(page, 'snapshot.adjustments.exposure')).toBe(60);
@@ -24,24 +24,24 @@ test.describe('adjust, filters, effects', () => {
   test('all adjust tabs render sliders and HSL/curves/tone/LUT work', async ({ page }) => {
     await openSample(page);
     await page.getByTestId('tool-adjust').click();
-    for (const tab of ['Light', 'Colour', 'Detail', 'Effects']) {
+    for (const tab of ['Light', 'Colour', 'Chi tiết', 'Effects']) {
       await page.getByRole('tab', { name: tab }).click();
       expect(await page.locator('input[type=range]').count()).toBeGreaterThan(3);
     }
-    await page.getByRole('tab', { name: 'Detail' }).click();
+    await page.getByRole('tab', { name: 'Chi tiết' }).click();
     const before = await previewStats(page);
-    await setSlider(page, 'Sharpen', 80);
-    await setSlider(page, 'Dehaze', 40);
+    await setSlider(page, 'Làm nét', 80);
+    await setSlider(page, 'Khử sương', 40);
     expect((await previewStats(page)).checksum).not.toBe(before.checksum);
     await page.getByRole('tab', { name: 'HSL' }).click();
-    await page.getByRole('button', { name: 'Blue' }).click();
-    await setSlider(page, 'Saturation', -100);
+    await page.getByRole('button', { name: 'Xanh dương' }).click();
+    await setSlider(page, 'Độ bão hoà', -100);
     expect(await storeState<number>(page, 'snapshot.adjustments.hsl.blue.saturation')).toBe(-100);
-    await page.getByRole('tab', { name: 'Curves' }).click();
+    await page.getByRole('tab', { name: 'Đường cong' }).click();
     await page.getByRole('button', { name: 'S-curve' }).click();
     expect(await storeState<number>(page, 'snapshot.adjustments.curves.rgb.length')).toBe(4);
-    await page.getByRole('tab', { name: 'Tone' }).click();
-    await setSlider(page, 'Highlight strength', 50);
+    await page.getByRole('tab', { name: 'Tông' }).click();
+    await setSlider(page, 'Độ vùng sáng', 50);
     expect(
       await storeState<number>(page, 'snapshot.adjustments.splitToning.highlightSaturation'),
     ).toBe(50);
@@ -52,7 +52,7 @@ test.describe('adjust, filters, effects', () => {
     await page
       .getByTestId('lut-file')
       .setInputFiles({ name: 'invert.cube', mimeType: 'text/plain', buffer: Buffer.from(cube) });
-    await expect(page.getByText('Loaded: invert')).toBeVisible();
+    await expect(page.getByText('Đã tải: invert')).toBeVisible();
     await page.waitForTimeout(200);
     const inverted = await previewStats(page);
     expect(inverted.checksum).not.toBe(mid.checksum);
@@ -75,7 +75,7 @@ test.describe('adjust, filters, effects', () => {
     const after = await previewStats(page);
     expect(after.checksum).not.toBe(before.checksum);
     expect(await storeState<string>(page, 'snapshot.filter.id')).toBe('film-portra-400');
-    await setSlider(page, 'Strength', 0);
+    await setSlider(page, 'Cường độ', 0);
     const weak = await previewStats(page);
     expect(Math.abs(weak.mean - before.mean)).toBeLessThan(1.5);
     // Duotone uses a generated LUT.
@@ -84,7 +84,7 @@ test.describe('adjust, filters, effects', () => {
     await page.waitForTimeout(200);
     expect((await previewStats(page)).checksum).not.toBe(before.checksum);
     // Remove filter.
-    await page.getByRole('button', { name: 'Remove' }).click();
+    await page.getByRole('button', { name: 'Bỏ bộ lọc' }).click();
     expect(await storeState<unknown>(page, 'snapshot.filter')).toBeNull();
     // Filter thumbnails are drawn (not blank).
     const thumbFilled = await page.evaluate(() => {
@@ -123,14 +123,14 @@ test.describe('adjust, filters, effects', () => {
       expect(await storeState<string>(page, 'snapshot.effect.id')).toBe(effect);
     }
     await page.getByTestId('effect-blur').click();
-    await page.getByRole('button', { name: 'Circle focus' }).click();
+    await page.getByRole('button', { name: 'Vòng lấy nét' }).click();
     const box = (await page.getByTestId('interaction-layer').boundingBox())!;
     await page.mouse.click(box.x + box.width * 0.25, box.y + box.height * 0.25);
     await page.waitForTimeout(100);
     const cx = await storeState<number>(page, 'snapshot.effect.centerX');
     expect(cx).toBeGreaterThan(0);
     expect(cx).toBeLessThan(0.5);
-    await page.getByRole('button', { name: 'Remove' }).click();
+    await page.getByRole('button', { name: 'Bỏ bộ lọc' }).click();
     expect(await storeState<unknown>(page, 'snapshot.effect')).toBeNull();
   });
 });
