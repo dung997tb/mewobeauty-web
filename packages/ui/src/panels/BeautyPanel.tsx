@@ -93,7 +93,7 @@ export function BeautyPanel() {
               void ensureFaces();
             }}
           >
-            Retry
+            Thử lại
           </Button>
         </div>
       )}
