@@ -8,6 +8,7 @@ import {
   type PortraitSettings,
 } from '@photoditor-buddy/core';
 import { useEditorStore, useSnapshot } from '../store/editorStore';
+import { isDefaultPortrait } from '../store/reset';
 import { useInteractionStore, type BeautyMode } from '../store/interactionStore';
 import { Button } from '../components/common/Button';
 import { Chip, ChipRow } from '../components/common/Chip';
@@ -35,6 +36,7 @@ export function BeautyPanel() {
   const ensureFaces = useEditorStore((s) => s.ensureFaces);
   const updateLive = useEditorStore((s) => s.updateLive);
   const commit = useEditorStore((s) => s.commit);
+  const toast = useEditorStore((s) => s.toast);
   const i = useInteractionStore();
   const setInteraction = useInteractionStore((s) => s.set);
   const [mode, setMode] = useState<BeautyMode>(i.beautyMode);
@@ -65,9 +67,17 @@ export function BeautyPanel() {
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => commit({ portrait: defaultPortraitSettings() })}
+            data-testid="reset-beauty"
+            onClick={() => {
+              if (isDefaultPortrait(snapshot)) {
+                toast('Làm đẹp đang ở mặc định, chưa có gì để đặt lại.', 'info');
+                return;
+              }
+              commit({ portrait: defaultPortraitSettings() });
+              toast('Đã đặt lại Làm đẹp về mặc định.', 'success');
+            }}
           >
-            Reset
+            Đặt lại
           </Button>
         }
       />

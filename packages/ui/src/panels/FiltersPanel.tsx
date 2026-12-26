@@ -40,6 +40,7 @@ export function FiltersPanel() {
   const snapshot = useSnapshot();
   const commit = useEditorStore((s) => s.commit);
   const updateLive = useEditorStore((s) => s.updateLive);
+  const toast = useEditorStore((s) => s.toast);
   const [category, setCategory] = useState<FilterCategory>(
     snapshot.filter
       ? (FILTER_CATEGORIES.find((c) =>
@@ -89,11 +90,21 @@ export function FiltersPanel() {
       <PanelHeader
         title="Bộ lọc"
         right={
-          active && (
-            <Button size="sm" variant="ghost" onClick={() => setFilter(null)}>
-              Bỏ bộ lọc
-            </Button>
-          )
+          <Button
+            size="sm"
+            variant="ghost"
+            data-testid="reset-filter"
+            onClick={() => {
+              if (!active) {
+                toast('Chưa áp bộ lọc nào để đặt lại.', 'info');
+                return;
+              }
+              setFilter(null);
+              toast('Đã bỏ bộ lọc, ảnh về màu gốc.', 'success');
+            }}
+          >
+            Đặt lại
+          </Button>
         }
       />
       <ChipRow>

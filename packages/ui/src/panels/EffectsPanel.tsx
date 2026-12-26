@@ -15,6 +15,7 @@ export function EffectsPanel() {
   const snapshot = useSnapshot();
   const commit = useEditorStore((s) => s.commit);
   const updateLive = useEditorStore((s) => s.updateLive);
+  const toast = useEditorStore((s) => s.toast);
   const effect = snapshot.effect;
   const def = effect ? findEffect(effect.id) : undefined;
 
@@ -23,11 +24,21 @@ export function EffectsPanel() {
       <PanelHeader
         title="Hiệu ứng"
         right={
-          effect && (
-            <Button size="sm" variant="ghost" onClick={() => commit({ effect: null })}>
-              Remove
-            </Button>
-          )
+          <Button
+            size="sm"
+            variant="ghost"
+            data-testid="reset-effect"
+            onClick={() => {
+              if (!effect) {
+                toast('Chưa áp hiệu ứng nào để đặt lại.', 'info');
+                return;
+              }
+              commit({ effect: null });
+              toast('Đã bỏ hiệu ứng, ảnh về trạng thái trước hiệu ứng.', 'success');
+            }}
+          >
+            Đặt lại
+          </Button>
         }
       />
       <div className="grid grid-cols-3 gap-2" data-testid="effect-grid">

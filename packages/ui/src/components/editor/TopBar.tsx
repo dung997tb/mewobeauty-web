@@ -1,5 +1,6 @@
 import { ChevronLeft, Download, Eye, Redo2, RotateCcw, Settings, Undo2 } from 'lucide-react';
 import { useEditorStore } from '../../store/editorStore';
+import { hasEdits } from '../../store/reset';
 import { IconButton } from '../common/IconButton';
 import { Button } from '../common/Button';
 
@@ -15,6 +16,9 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
   const undo = useEditorStore((s) => s.undo);
   const redo = useEditorStore((s) => s.redo);
   const resetEdits = useEditorStore((s) => s.resetEdits);
+  const snapshot = useEditorStore((s) => s.snapshot);
+  const originalSource = useEditorStore((s) => s.originalSource);
+  const edited = snapshot ? hasEdits(snapshot, originalSource) : false;
   const setCompare = useEditorStore((s) => s.setCompare);
   const goHome = useEditorStore((s) => s.goHome);
   const fileName = useEditorStore((s) => s.snapshot?.source.fileName ?? '');
@@ -66,12 +70,15 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
         data-testid="compare"
       />
       <IconButton
-        label="Đặt lại mọi chỉnh sửa"
+        label="Đặt lại về ảnh gốc"
         icon={<RotateCcw size={18} />}
         onClick={() => {
-          if (window.confirm('Xoá mọi chỉnh sửa và bắt đầu lại từ ảnh gốc?')) resetEdits();
+          // Luôn phản hồi: chưa chỉnh gì thì toast báo đang ở ảnh gốc,
+          // không disabled im lặng như trước (Dũng báo "không phản hồi").
+          if (!edited) resetEdits();
+          else if (window.confirm('Xoá mọi chỉnh sửa và bắt đầu lại từ ảnh gốc?')) resetEdits();
         }}
-        disabled={!canUndo}
+        data-testid="reset-edits"
       />
       <IconButton
         label="Cài đặt"

@@ -77,6 +77,8 @@ export interface EditorData {
   /** Panel công cụ mobile đang thu gọn để preview nở hết màn hình. */
   panelCollapsed: boolean;
   snapshot: EditSnapshot | null;
+  /** Source lúc mới mở ảnh — đích của Đặt lại về ảnh gốc (kể cả sau cắt/xoá phông). */
+  originalSource: SourceImage | null;
   canUndo: boolean;
   canRedo: boolean;
   selectedLayerId: string | null;

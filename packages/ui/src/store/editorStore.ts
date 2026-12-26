@@ -21,6 +21,7 @@ import {
   PREVIEW_MAX_EDGE,
   type OverlayLayer,
 } from '@photoditor-buddy/core';
+import { hasEdits, resetPatch } from './reset';
 import type {
   BusyState,
   EditSnapshot,
@@ -54,7 +55,8 @@ export interface EditorActions {
   saveLookTemplate(): void;
   undo(): void;
   redo(): void;
-  resetEdits(): void;
+  /** Đặt lại về ảnh gốc. Trả false nếu ảnh đã ở trạng thái gốc (vẫn toast báo). */
+  resetEdits(): boolean;
   selectLayer(id: string | null): void;
   addLayer(layer: OverlayLayer, select?: boolean): void;
   updateLayer(id: string, patch: Partial<OverlayLayer>, live?: boolean): void;
@@ -77,6 +79,7 @@ let history = new History<EditSnapshot | null>(null, HISTORY_DEPTH);
 let pendingBase: EditSnapshot | null | undefined;
 let toastCounter = 0;
 let draftTimer: ReturnType<typeof setTimeout> | null = null;
+let draftSaveSeq = 0;
 
 /** Snapshot mới cho ảnh vừa mở. */
 function freshSnapshot(source: SourceImage): EditSnapshot {
@@ -99,10 +102,12 @@ function makeSource(full: HTMLCanvasElement, fileName: string, mimeType: string)
 /** Lưu nháp (debounce 800ms): ảnh gốc dạng Blob + trạng thái chỉnh JSON. Lỗi lưu thì im lặng. */
 function scheduleDraftSave(snapshot: EditSnapshot): void {
   if (draftTimer) clearTimeout(draftTimer);
+  const seq = ++draftSaveSeq;
   draftTimer = setTimeout(() => {
     const { source, userLut: _lut, ...state } = snapshot;
     source.full.toBlob((blob) => {
-      if (!blob) return;
+      // Bản lưu cũ encode xong muộn không được đè trạng thái mới (vd sau Đặt lại).
+      if (!blob || seq !== draftSaveSeq) return;
       void saveDraft({
         id: 'latest',
         savedAt: Date.now(),
@@ -120,6 +125,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   activeTool: null,
   panelCollapsed: false,
   snapshot: null,
+  originalSource: null,
   canUndo: false,
   canRedo: false,
   selectedLayerId: null,
@@ -164,6 +170,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     pendingBase = undefined;
     set({
       snapshot,
+      originalSource: snapshot.source,
       screen: 'editor',
       activeTool: null,
       selectedLayerId: null,
@@ -219,6 +226,7 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
     set({
       screen: 'home',
       snapshot: null,
+      originalSource: null,
       activeTool: null,
       selectedLayerId: null,
       faces: null,
@@ -369,15 +377,30 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   },
 
   resetEdits() {
-    if (!history.present) return;
-    get().commit({
-      adjustments: defaultAdjustments(),
-      filter: null,
-      effect: null,
-      overlays: [],
-      portrait: defaultPortraitSettings(),
-      body: defaultBodySettings(),
+    const present = history.present;
+    if (!present) return false;
+    const { originalSource } = get();
+    if (!hasEdits(present, originalSource)) {
+      get().toast('Ảnh đang ở trạng thái gốc, chưa có chỉnh sửa nào để đặt lại.', 'info');
+      return false;
+    }
+    const sourceChanged = originalSource !== null && present.source !== originalSource;
+    get().commit(resetPatch(originalSource));
+    set({
+      selectedLayerId: null,
+      compare: false,
+      ...(sourceChanged
+        ? {
+            faces: null,
+            facesStatus: 'idle' as const,
+            pose: null,
+            poseStatus: 'idle' as const,
+            personMask: null,
+          }
+        : {}),
     });
+    get().toast('Đã đặt lại về ảnh gốc. Hoàn tác nếu bạn đổi ý.', 'success');
+    return true;
   },
 
   selectLayer(id) {

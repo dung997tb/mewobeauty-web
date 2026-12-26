@@ -8,6 +8,7 @@ import {
   type BodySettings,
 } from '@photoditor-buddy/core';
 import { useEditorStore, useSnapshot } from '../store/editorStore';
+import { isDefaultBody } from '../store/reset';
 import { Button } from '../components/common/Button';
 import { Slider } from '../components/common/Slider';
 import { PanelHeader, Hint } from '../components/common/Section';
@@ -89,7 +90,19 @@ export function BodyPanel() {
       <PanelHeader
         title="Dáng người"
         right={
-          <Button size="sm" variant="ghost" onClick={() => commit({ body: defaultBodySettings() })}>
+          <Button
+            size="sm"
+            variant="ghost"
+            data-testid="reset-body"
+            onClick={() => {
+              if (isDefaultBody(snapshot)) {
+                toast('Dáng người đang ở mặc định, chưa có gì để đặt lại.', 'info');
+                return;
+              }
+              commit({ body: defaultBodySettings() });
+              toast('Đã đặt lại dáng người về mặc định.', 'success');
+            }}
+          >
             Đặt lại
           </Button>
         }

@@ -5,6 +5,7 @@ import {
   HSL_BANDS,
   HSL_BAND_LABELS,
   defaultAdjustments,
+  isNeutral,
   parseCube,
   type Adjustments,
   type HslBand,
@@ -115,9 +116,17 @@ export function AdjustPanel() {
             <Button
               size="sm"
               variant="ghost"
-              onClick={() => commit({ adjustments: { ...defaultAdjustments(), lut: a.lut } })}
+              data-testid="reset-adjust"
+              onClick={() => {
+                if (isNeutral(a) && !snapshot.userLut) {
+                  toast('Chỉnh màu đang ở mặc định, chưa có gì để đặt lại.', 'info');
+                  return;
+                }
+                commit({ adjustments: defaultAdjustments(), userLut: null });
+                toast('Đã đặt lại Chỉnh màu về mặc định.', 'success');
+              }}
             >
-              Reset
+              Đặt lại
             </Button>
           </div>
         }
