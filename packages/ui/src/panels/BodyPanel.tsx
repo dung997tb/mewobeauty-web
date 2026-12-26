@@ -107,6 +107,9 @@ export function BodyPanel() {
               ? 'Không thấy dáng người rõ. Kéo chân/thon người cần ảnh thấy thân người.'
               : 'Nhận diện dáng thất bại.'}
           </span>
+          <Button size="sm" variant="primary" onClick={() => setTool('beauty')}>
+            Sang Làm đẹp
+          </Button>
           <Button
             size="sm"
             icon={<RefreshCw size={12} />}
