@@ -27,6 +27,7 @@ export function BodyPanel() {
   const commitSource = useEditorStore((s) => s.commitSource);
   const toast = useEditorStore((s) => s.toast);
   const setBusy = useEditorStore((s) => s.setBusy);
+  const setTool = useEditorStore((s) => s.setTool);
   const body = snapshot.body;
 
   useEffect(() => {
@@ -119,21 +120,39 @@ export function BodyPanel() {
         </div>
       )}
       {poseStatus === 'ready' && assess.reason && (
-        <div className="text-[11px] text-muted mb-1">{assess.reason}</div>
+        <div className="text-[11px] text-muted mb-1 line-clamp-2">{assess.reason}</div>
       )}
-      {BODY_DEFINITIONS.map((d) => (
-        <div key={d.key} className={enabled[d.key] ? '' : 'opacity-40 pointer-events-none'}>
-          <Slider
-            label={d.label}
-            description={enabled[d.key] ? d.description : 'Ảnh chưa thấy rõ vùng này.'}
-            min={d.min}
-            max={d.max}
-            value={body[d.key]}
-            onChange={(v) => patch(d.key, v, true)}
-            onCommit={(v) => patch(d.key, v, false)}
-          />
-        </div>
+      {BODY_DEFINITIONS.filter((d) => enabled[d.key]).map((d) => (
+        <Slider
+          key={d.key}
+          label={d.label}
+          description={d.description}
+          min={d.min}
+          max={d.max}
+          value={body[d.key]}
+          onChange={(v) => patch(d.key, v, true)}
+          onCommit={(v) => patch(d.key, v, false)}
+        />
       ))}
+      {poseStatus === 'ready' && BODY_DEFINITIONS.some((d) => !enabled[d.key]) && (
+        <div className="mt-1 rounded-lg bg-surface-2 px-2.5 py-2">
+          <div className="text-[11px] text-muted">
+            Chưa dùng được:{' '}
+            {BODY_DEFINITIONS.filter((d) => !enabled[d.key])
+              .map((d) => d.label.toLowerCase())
+              .join(', ')}{' '}
+            — ảnh chưa thấy rõ vùng này. Ảnh toàn thân sẽ mở đủ.
+          </div>
+          <div className="flex gap-2 mt-1.5">
+            <Button size="sm" variant="primary" onClick={() => setTool('beauty')}>
+              Sang Làm đẹp
+            </Button>
+            <Button size="sm" onClick={() => setTool('presets')}>
+              Sang Preset
+            </Button>
+          </div>
+        </div>
+      )}
       <div className="mt-2">
         <Button size="sm" icon={<Scissors size={14} />} onClick={() => void removeBackground()}>
           Xoá phông (nền trong suốt)

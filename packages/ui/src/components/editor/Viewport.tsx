@@ -39,12 +39,13 @@ export function Viewport() {
   const updateLive = useEditorStore((s) => s.updateLive);
   const commit = useEditorStore((s) => s.commit);
   const compare = useEditorStore((s) => s.compare);
+  const setPanelCollapsed = useEditorStore((s) => s.setPanelCollapsed);
   const interaction = useInteractionStore();
   const [pointers, setPointers] = useState<Map<number, PointerInfo>>(new Map());
   const gestureRef = useRef<{
     kind: string;
     layerId?: string;
-    start?: { x: number; y: number; layerX: number; layerY: number };
+    start?: { x: number; y: number; layerX: number; layerY: number; time?: number };
     pinch?: { dist: number; angle: number; scale: number; rotation: number; zoom: number };
     stroke?: NormPoint[];
     layerRef?: OverlayLayer;
@@ -81,7 +82,7 @@ export function Viewport() {
   // Fit the image inside the container, then apply user zoom/pan.
   const fitScale = useMemo(() => {
     if (!size.width || !size.height) return 1;
-    const padding = 24;
+    const padding = size.width < 640 ? 8 : 24;
     return Math.min((size.width - padding) / imageWidth, (size.height - padding) / imageHeight, 4);
   }, [size, imageWidth, imageHeight]);
   const scale = fitScale * interaction.zoom;
@@ -262,7 +263,13 @@ export function Viewport() {
     }
     gestureRef.current = {
       kind: 'pan',
-      start: { x: e.clientX, y: e.clientY, layerX: interaction.pan.x, layerY: interaction.pan.y },
+      start: {
+        x: e.clientX,
+        y: e.clientY,
+        layerX: interaction.pan.x,
+        layerY: interaction.pan.y,
+        time: e.timeStamp,
+      },
     };
   };
 
@@ -348,6 +355,15 @@ export function Viewport() {
       appendStroke(g.kind, g.stroke, false);
     } else if (g.kind === 'liquify' && g.stroke) {
       commit({ portrait: { ...snapshot.portrait } });
+    } else if (
+      g.kind === 'pan' &&
+      g.start?.time &&
+      e.timeStamp - g.start.time < 300 &&
+      Math.hypot(e.clientX - g.start.x, e.clientY - g.start.y) < 8 &&
+      window.innerWidth < 1024
+    ) {
+      // Chạm nhẹ vào ảnh trên mobile: thu panel để preview nở hết màn hình.
+      setPanelCollapsed(true);
     }
     gestureRef.current = null;
   };

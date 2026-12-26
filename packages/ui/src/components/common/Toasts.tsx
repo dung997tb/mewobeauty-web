@@ -26,7 +26,7 @@ export function Toasts() {
               <Info size={16} />
             )}
           </span>
-          <span className="flex-1 leading-snug">{t.message}</span>
+          <span className="flex-1 leading-snug line-clamp-3 break-words">{t.message}</span>
           <button
             type="button"
             aria-label="Dismiss"

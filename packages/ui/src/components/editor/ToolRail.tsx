@@ -49,11 +49,11 @@ export function ToolRail() {
             type="button"
             aria-pressed={active}
             data-testid={`tool-${tool.id}`}
-            className={`relative flex flex-col items-center justify-center gap-1 text-[11px] transition ${desktop ? 'w-full h-16' : 'w-[72px] h-full shrink-0'} ${active ? 'text-accent' : 'text-muted hover:text-text'}`}
+            className={`relative flex flex-col items-center justify-center gap-0.5 transition ${desktop ? 'w-full h-16 text-[11px]' : 'w-16 h-full shrink-0 text-[10px]'} ${active ? 'text-accent' : 'text-muted hover:text-text'}`}
             onClick={() => setTool(active ? null : tool.id)}
           >
-            <LucideIcon name={tool.icon} size={22} />
-            <span>{tool.label}</span>
+            <LucideIcon name={tool.icon} size={desktop ? 22 : 20} />
+            <span className="whitespace-nowrap leading-none">{tool.label}</span>
           </button>
         );
       })}

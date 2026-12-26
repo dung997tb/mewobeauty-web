@@ -40,9 +40,11 @@ export function PanelHeader({
   right?: ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between h-10 px-1 pr-9 lg:pr-1 shrink-0">
+    <div
+      className={`items-center justify-between px-1 shrink-0 ${right || badge ? 'flex h-8 lg:h-10' : 'hidden lg:flex lg:h-10'}`}
+    >
       <div className="flex items-center gap-2">
-        <h2 className="text-sm font-semibold">{title}</h2>
+        <h2 className="hidden lg:block text-sm font-semibold">{title}</h2>
         {badge}
       </div>
       {right}

@@ -44,6 +44,7 @@ export interface EditorActions {
   goHome(): void;
   setScreen(screen: Screen): void;
   setTool(tool: ToolId | null): void;
+  setPanelCollapsed(collapsed: boolean): void;
   updateLive(patch: Partial<EditSnapshot>): void;
   commit(patch: Partial<EditSnapshot>): void;
   commitSource(
@@ -117,6 +118,7 @@ function scheduleDraftSave(snapshot: EditSnapshot): void {
 export const useEditorStore = create<EditorStore>((set, get) => ({
   screen: 'home',
   activeTool: null,
+  panelCollapsed: false,
   snapshot: null,
   canUndo: false,
   canRedo: false,
@@ -238,9 +240,14 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
   setTool(tool) {
     set({
       activeTool: tool,
+      panelCollapsed: false,
       selectedLayerId:
         tool === 'text' || tool === 'stickers' || tool === 'layers' ? get().selectedLayerId : null,
     });
+  },
+
+  setPanelCollapsed(collapsed) {
+    set({ panelCollapsed: collapsed });
   },
 
   updateLive(patch) {

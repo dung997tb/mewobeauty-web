@@ -39,7 +39,7 @@ export function Slider({
   const fill = ((value - min) / (max - min)) * 100;
   const changed = value !== defaultValue;
   return (
-    <div className={`py-1.5 ${disabled ? 'opacity-40 pointer-events-none' : ''}`}>
+    <div className={`py-1 ${disabled ? 'opacity-40 pointer-events-none' : ''}`}>
       <div className="flex items-center justify-between text-xs mb-0.5">
         <label htmlFor={id} className="text-text/90 truncate" title={description}>
           {label}

@@ -74,6 +74,8 @@ export type DetectStatus = 'idle' | 'loading' | 'ready' | 'none' | 'error';
 export interface EditorData {
   screen: Screen;
   activeTool: ToolId | null;
+  /** Panel công cụ mobile đang thu gọn để preview nở hết màn hình. */
+  panelCollapsed: boolean;
   snapshot: EditSnapshot | null;
   canUndo: boolean;
   canRedo: boolean;

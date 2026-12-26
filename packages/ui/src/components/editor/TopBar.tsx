@@ -20,7 +20,7 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
   const fileName = useEditorStore((s) => s.snapshot?.source.fileName ?? '');
   return (
     <header
-      className="h-12 shrink-0 flex items-center gap-1 px-2 border-b border-border bg-surface"
+      className="h-11 shrink-0 flex items-center gap-0.5 px-1.5 border-b border-border bg-surface"
       data-testid="topbar"
     >
       <IconButton
@@ -84,7 +84,7 @@ export function TopBar({ onExport, onOpenSettings }: TopBarProps) {
         size="sm"
         icon={<Download size={16} />}
         onClick={onExport}
-        className="ml-1"
+        className="ml-1 shrink-0"
         data-testid="export-button"
       >
         Lưu ảnh
